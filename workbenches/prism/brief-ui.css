@@ -1,0 +1,53 @@
+
+#app .br-root{font:400 20px/1.7 var(--body);margin-top:24px}
+#app .br-root h2{font:600 28px/1.5 var(--display,var(--body));color:var(--cyan);margin:0 0 16px}
+#app .br-root h3{font-size:22px;color:var(--cyan);margin:18px 0 12px}
+#app .br-links{display:flex;gap:28px;flex-wrap:wrap;margin:0 0 30px;border-bottom:1px solid var(--line);padding-bottom:18px}
+#app .br-links a,#app .br-root a{color:var(--cyan)}
+#app .br-root a.primary{color:#061216}
+#app .br-panel,#app .br-task{background:#151d21;border:1px solid #ffffff20;border-radius:16px;padding:28px;min-width:0}
+#app .br-settings{max-width:1050px;margin:auto;display:grid;gap:22px}
+#app .br-section-head{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:20px}
+#app .br-section-head h2{margin:0}
+#app .br-step{color:var(--cyan);font-size:21px;white-space:nowrap}
+#app .br-root p{font:400 20px/1.8 var(--body);margin:12px 0 20px}
+#app .br-root label{display:block;font:400 20px/1.7 var(--body);margin-bottom:20px}
+#app .br-root :is(input:not([type=checkbox]):not([type=file]),select,textarea){display:block;width:100%;max-width:100%;min-height:50px;background:#0b1116;color:var(--text);border:1px solid #ffffff40;border-radius:8px;font:400 20px/1.65 var(--body);padding:12px 14px;margin-top:8px;box-sizing:border-box}
+#app .br-root textarea{resize:vertical}
+#app .br-root input[readonly]{color:#bbc9cc;font-size:18px}
+#app .br-root input[type=file]{font:inherit;font-size:18px;max-width:100%;display:block;margin-top:10px}
+#app .br-root :is(input,textarea,select,button,a):focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
+#app .br-root .br-hint{font:400 18px/1.75 var(--body);color:#b5c2c8}
+#app .br-root details{padding:16px 0;border-top:1px solid var(--line)}
+#app .br-root summary{cursor:pointer;color:var(--cyan);font-size:20px}
+#app .br-root details[open] summary{margin-bottom:18px}
+#app .br-actions{display:flex;gap:20px;flex-wrap:wrap;margin-top:20px}
+#app .br-root button{font:400 20px/1.5 var(--body);cursor:pointer;min-height:48px}
+#app .br-root button:disabled{opacity:.5;cursor:not-allowed}
+#app .br-root [role=status]{min-height:34px;color:var(--cyan);overflow-wrap:anywhere}
+#app .br-root .br-error{color:#ffbdad!important}
+#app .br-banner{display:flex;gap:24px;align-items:center;justify-content:space-between;padding:28px 0;border-bottom:1px solid var(--line);margin-bottom:28px}
+#app .br-banner>div{min-width:0}
+#app .br-banner p{overflow-wrap:anywhere}
+#app .br-record{display:flex;gap:24px;justify-content:space-between;padding:26px 0;border-bottom:1px solid var(--line)}
+#app .br-record strong{font-size:24px;font-weight:400}
+#app .br-record small{display:block;font-size:18px;color:var(--muted)}
+#app .br-empty{padding:40px 0;color:var(--muted)}
+#app .br-input-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(300px,1fr);gap:28px;align-items:start}
+#app .br-explain{margin:0 0 28px;padding-left:26px}
+#app .br-explain li{margin-bottom:12px}
+#app .br-task-list{display:grid;gap:24px;margin-top:24px}
+#app .br-task-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,1fr);gap:32px}
+#app .br-task-grid aside{padding-left:28px;border-left:1px solid var(--line);min-width:0}
+#app .br-fields{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
+#app .br-root blockquote{margin:0 0 18px;padding:14px 18px;border-left:2px solid var(--cyan);background:#0b1519;white-space:pre-wrap;overflow-wrap:anywhere;font-size:19px}
+#app .br-root pre{font:400 20px/1.8 var(--body);white-space:pre-wrap;overflow-wrap:anywhere}
+#app .br-root .br-confirm{display:flex;gap:12px;align-items:start}
+#app .br-confirm input{width:22px;height:22px;flex:none;margin-top:6px;accent-color:var(--cyan)}
+#app .br-savebar{display:flex;gap:24px;align-items:center;flex-wrap:wrap;position:sticky;bottom:0;background:#0b1217f5;border-top:1px solid var(--cyan);padding:20px;margin-top:28px;z-index:5}
+#app .br-savebar span{font-size:18px}
+#app .br-context{border-left:3px solid var(--cyan);padding:20px;margin:24px 0;background:#142026;font:400 20px/1.8 var(--body)}
+#app .br-context h2{font-size:24px;color:var(--cyan)}
+@media(max-width:850px){#app .br-input-grid,#app .br-task-grid{grid-template-columns:1fr}#app .br-task-grid aside{padding:0;border:0;border-top:1px solid var(--line)}#app .br-banner,#app .br-record{flex-direction:column;align-items:start}}
+@media(max-width:520px){#app .br-panel,#app .br-task{padding:18px}#app .br-fields{grid-template-columns:1fr}#app .br-links{gap:18px}#app .br-root,#app .br-root p,#app .br-root label{font-size:19px}}
+

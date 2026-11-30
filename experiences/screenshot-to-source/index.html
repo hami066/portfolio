@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>截图找原稿 · Screenshot to Source</title>
+  <link rel="stylesheet" href="desktop-preview.css?v=1">
+  <script defer src="compare.js?v=2"></script>
+</head>
+<body>
+<header class="app-bar">
+  <div class="shell titlebar">
+    <div class="brand"><span class="brand-icon" aria-hidden="true"></span>截图找原稿</div>
+    <div class="window-actions">
+      <button id="demo" class="quiet" type="button">试用样例</button>
+      <label class="appearance"><span class="sr-only">外观</span>
+        <select id="appearance">
+          <option value="system">外观 · 跟随系统</option>
+          <option value="light">外观 · 浅色</option>
+          <option value="dark" selected>外观 · 深色</option>
+        </select>
+      </label>
+    </div>
+  </div>
+</header>
+
+<main class="shell">
+  <div class="intro">
+    <h1>用截图找到原稿</h1>
+    <p>在本机比对设计稿、文档和图片</p>
+  </div>
+  <div class="toolbar">
+    <section class="scope">
+      <div class="group-title"><strong>搜索范围</strong><span id="scope">尚未选择文件夹</span></div>
+      <div class="toolbar-actions">
+        <button type="button" id="choose-folder"><span class="glyph folder"></span>选择文件夹…</button>
+        <details id="formats">
+          <summary>搜索格式</summary>
+          <div class="format-panel">
+            <label><input type="checkbox" value="png" checked> PNG</label>
+            <label><input type="checkbox" value="jpg,jpeg,jfif" checked> JPG / JPEG</label>
+            <label><input type="checkbox" value="webp" checked> WebP</label>
+            <label><input type="checkbox" value="bmp,gif" checked> BMP / GIF</label>
+            <p>PSD、AI、PDF 等格式请用桌面版。</p>
+            <button type="button" id="apply-formats" class="primary">应用</button>
+          </div>
+        </details>
+      </div>
+    </section>
+    <section class="input-group">
+      <div>
+        <div class="group-title"><strong>截图</strong></div>
+        <div class="toolbar-actions">
+          <button id="paste" type="button"><span class="glyph clipboard"></span><span id="paste-label">粘贴截图</span></button>
+          <button id="choose-image" type="button"><span class="glyph picture"></span>选择截图…</button>
+          <button id="clear" type="button" class="quiet" disabled>清除</button>
+        </div>
+      </div>
+      <button id="compare" class="primary" type="button" disabled><span class="glyph search"></span><span>开始对比</span></button>
+    </section>
+  </div>
+  <input id="folder-file" type="file" webkitdirectory multiple hidden>
+  <input id="query-file" type="file" accept="image/*" hidden>
+  <div class="statusbar">
+    <p id="status" role="status">选择文件夹并粘贴截图，或使用右上方的试用样例。</p>
+    <div id="progress-wrap" hidden><progress id="progress" value="0" max="100"></progress><span id="progress-label"></span></div>
+  </div>
+
+  <div class="workspace">
+    <section class="panel results" aria-label="对比结果">
+      <h2><span class="glyph search"></span>对比结果</h2>
+      <p id="summary" class="summary" hidden></p>
+      <p id="empty-results" class="empty"><span class="glyph search"></span>暂无候选</p>
+      <ul id="result-list" aria-label="匹配候选"></ul>
+    </section>
+    <section class="panel preview-panel" aria-label="客户截图">
+      <h2><span class="glyph picture"></span>客户截图</h2>
+      <div class="preview" id="query-stage">
+        <p id="query-hint" class="empty"><span class="glyph picture"></span>粘贴或拖入截图</p>
+        <img id="query-preview" alt="客户截图" hidden>
+      </div>
+    </section>
+    <section class="panel preview-panel" aria-label="原稿预览">
+      <h2><span class="glyph match"></span>原稿预览</h2>
+      <div class="preview">
+        <p id="match-hint" class="empty"><span class="glyph match"></span>对比后显示匹配画面</p>
+        <div class="matched-art" hidden>
+          <img id="matched" alt="匹配的导出图">
+          <div id="match-box" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+    <div class="location">
+      <div class="location-label"><label for="result-path">原稿位置</label><span id="evidence"></span></div>
+      <div class="location-line">
+        <input id="result-path" readonly aria-label="原稿位置">
+        <button id="remember" type="button" class="quiet" disabled title="桌面版可记录原稿位置">记住原稿…</button>
+        <a id="result-file" class="button" aria-disabled="true" download>下载匹配文件</a>
+      </div>
+    </div>
+  </div>
+  <footer class="site-links"><a href="../../project.html?id=6#try-projects">返回 Vibe Coding</a><a href="screenshot-to-source-windows-x64.zip" download>下载 Windows 桌面版</a></footer>
+</main>
+</body>
+</html>

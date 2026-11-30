@@ -1,0 +1,121 @@
+.tech-text {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.cover-neon-logo {
+  position: absolute;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.tech-text-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+:root {
+  color-scheme: dark;
+  background: #070a13;
+  color: #fff;
+  font-family: "Arial", "Helvetica Neue", sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.cover {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: #070a13;
+}
+.cover-art, .cover-halftone, .cover-shading, .cover::after, .cover-title {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.cover-art, .cover-shading { object-fit: cover; object-position: center; }
+.cover-halftone { pointer-events: none; }
+.cover-shading { opacity: .72; pointer-events: none; }
+.cover::after {
+  content: "";
+  background: linear-gradient(180deg, transparent 53%, #0609141f 66%, #06091474 100%);
+  pointer-events: none;
+}
+.cover-title { z-index: 1; margin: 0; }
+.cover-title .tech-text { display: block; }
+.title-fallback {
+  position: absolute;
+  top: 85%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  margin: 0;
+  font-size: 13.1vw;
+  font-weight: 800;
+  letter-spacing: .02em;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.tech-text[data-ready] .title-fallback { display: none; }
+@media (orientation: portrait) {
+  .cover-art, .cover-shading { object-position: 68% center; }
+}
+
+.cover-neon-glyphs, .cover-neon-glyphs__field, .cover-neon-glyphs canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.cover-neon-glyphs {
+  --cover-mask-position: center;
+  mask-image: linear-gradient(#fff, #fff), url('assets/cover-portrait-mask.png');
+  mask-mode: alpha, luminance;
+  mask-size: 100% 100%, cover;
+  mask-position: center, var(--cover-mask-position);
+  mask-repeat: no-repeat;
+  mask-composite: exclude;
+}
+
+.cover-neon-glyphs canvas { display: block; }
+
+@media (orientation: portrait) {
+  .cover-neon-glyphs { --cover-mask-position: 68% center; }
+}
+
+.cover-contact {
+  position: absolute;
+  z-index: 3;
+  inset: 44% max(clamp(9px, 1.12vw, 24px), env(safe-area-inset-right)) auto auto;
+  transform: translateY(-50%);
+  margin: 0;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  white-space: nowrap;
+  color: #fff;
+  opacity: .8;
+  font: 650 clamp(12px, 1vw, 19px) / 1.35 Arial, "Microsoft YaHei", sans-serif;
+  letter-spacing: .13em;
+  text-shadow: 0 1px 5px #070a13a0;
+}
+
+.cover-contact > span {
+  color: #02d4f7;
+}
+
+@media (max-height: 420px) and (orientation: landscape) {
+  .cover-contact {
+    font-size: 11px;
+    letter-spacing: .07em;
+  }
+}

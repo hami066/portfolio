@@ -1,0 +1,20 @@
+#lora-training,
+.project-detail-cover[data-poster-tone="lora"] {
+  --portrait-exposure: 2.8;
+  --portrait-center: 62% 53%;
+}
+
+#vibe-coding,
+.project-detail-cover[data-poster-tone="vibe"] {
+  --portrait-exposure: 2.28;
+  --portrait-center: 66% 55%;
+}
+
+.project-card__portrait-light {
+  filter: brightness(var(--portrait-exposure)) saturate(.94);
+  mask-image:
+    radial-gradient(ellipse 34% 60% at var(--portrait-center), #000 32%, #000d 56%, transparent 100%),
+    linear-gradient(90deg, transparent 47%, #000 55%);
+  mask-composite: intersect;
+  pointer-events: none;
+}

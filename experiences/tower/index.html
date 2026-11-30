@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8efd6">
+  <title>叠叠大陆 · 像素叠楼</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="town.css">
+  <link rel="stylesheet" href="cover.css">
+  <script src="art.js" defer></script>
+  <script src="building-data.js" defer></script>
+  <script src="fantasy-data.js" defer></script>
+  <script src="levels.js" defer></script>
+  <script src="scores.js" defer></script>
+  <script src="voice-data.js" defer></script>
+  <script src="audio.js" defer></script>
+  <script src="badge-data.js" defer></script>
+  <script src="town-art.js" defer></script>
+  <script src="town.js" defer></script>
+  <script src="game.js" defer></script>
+</head>
+<body class="dessert-demo-page">
+  <main id="burger-shop" class="is-launching">
+    <section class="shop-cover" aria-labelledby="shop-cover-title">
+      <div class="shop-cover-intro">
+        <h1 id="shop-cover-title">
+          <img src="品牌/叠叠大陆.webp" alt="叠叠大陆" width="720" height="274" fetchpriority="high">
+        </h1>
+        <button class="shop-cover-enter" type="button" disabled>进入游戏</button>
+      </div>
+      <img class="shop-cover-landscape" src="品牌/双城封面.webp" width="720" height="382" alt="" decoding="async">
+    </section>
+    <section class="town-screen" aria-labelledby="town-title" inert hidden>
+      <header class="town-header">
+        <div class="town-heading">
+          <span class="town-mark" aria-hidden="true"></span>
+          <div><h1 id="town-title">甜品城市群</h1><p class="town-region">重建街区</p></div>
+        </div>
+        <div class="town-options">
+          <button class="town-mode-button" type="button">玩法</button>
+          <details class="town-crew">
+            <summary>换角色</summary>
+            <div class="town-crew-list"></div>
+          </details>
+          <button class="shop-sound" type="button" aria-label="关闭声音" aria-pressed="true"><i aria-hidden="true"></i></button>
+        </div>
+      </header>
+      <div class="town-board">
+        <canvas class="town-map" aria-hidden="true"></canvas>
+        <div class="town-sites" aria-label="地图地点"></div>
+        <p class="town-count" aria-label="街区重建进度"></p>
+      </div>
+      <footer class="town-journal">
+        <div aria-live="polite">
+          <p class="town-kicker"></p>
+          <h2 class="town-task"></h2>
+          <p class="town-note"></p>
+        </div>
+      </footer>
+      <dialog class="town-prompt" aria-labelledby="town-prompt-title" aria-describedby="town-prompt-note">
+        <h2 id="town-prompt-title"></h2>
+        <p id="town-prompt-note"></p>
+        <div class="town-prompt-actions">
+          <button class="town-cancel" type="button" autofocus>先等等</button>
+          <button class="town-confirm" type="button"></button>
+        </div>
+      </dialog>
+      <div class="town-travel">
+        <p class="town-help"><span class="town-help-keys">方向键或 WASD 移动 · 也可以</span>点路面或地名<span class="town-help-touch">走过去</span></p>
+        <div class="town-pad" aria-label="移动方向">
+          <button type="button" data-direction="left" aria-label="向左走">←</button>
+          <button type="button" data-direction="up" aria-label="向上走">↑</button>
+          <button type="button" data-direction="down" aria-label="向下走">↓</button>
+          <button type="button" data-direction="right" aria-label="向右走">→</button>
+        </div>
+      </div>
+    </section>
+    <header class="shop-hud" inert hidden>
+      <div class="shop-title-row">
+        <div class="shop-heading">
+          <canvas class="shop-emblem" width="120" height="120" aria-hidden="true"></canvas>
+          <div>
+            <p class="shop-world"><span id="shop-city">甜品城市群</span> <span>·</span> <span id="shop-stage-number">第 1 关</span></p>
+            <h1 id="shop-stage-title">草莓蛋糕楼</h1>
+          </div>
+        </div>
+        <div class="shop-stats">
+          <p class="shop-counter"><strong id="shop-count">0</strong><span> / <span id="shop-goal">6</span> 层</span></p>
+          <p class="shop-timing"><span id="shop-time">0.0</span>s <span> / </span><span id="shop-target">24</span>s
+            <button class="shop-sound" type="button" aria-label="关闭声音" aria-pressed="true"><i aria-hidden="true"></i></button>
+          </p>
+        </div>
+      </div>
+      <div class="shop-progress" role="progressbar" aria-label="建造进度" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0">
+        <i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+    </header>
+
+    <section class="shop-field" aria-label="吊装场地" inert hidden>
+      <canvas class="shop-scene" width="240" height="336" aria-label="云台上的工匠吊着待放楼层。"></canvas>
+      <div class="shop-field-nav">
+        <button class="shop-map-button" type="button">地图</button>
+        <button class="shop-level-button" type="button" aria-haspopup="dialog" aria-expanded="false">选关</button>
+        <button class="shop-crew-button" type="button" aria-haspopup="dialog" aria-expanded="false">
+          <span class="shop-person-icon" aria-hidden="true"></span>换角色
+        </button>
+      </div>
+      <div class="shop-crew" role="dialog" aria-modal="true" aria-labelledby="shop-crew-title" hidden>
+        <div class="shop-crew-panel">
+          <div class="shop-crew-heading">
+            <h2 id="shop-crew-title">选择工匠</h2>
+            <button class="shop-close" type="button" aria-label="关闭选择">×</button>
+          </div>
+          <div class="shop-crew-grid"></div>
+          <div class="shop-outfit">
+            <p id="shop-outfit-note"></p>
+            <button class="shop-outfit-button" type="button" aria-pressed="false" hidden>穿上围裙</button>
+          </div>
+        </div>
+      </div>
+      <div class="shop-overlay shop-level-picker" role="dialog" aria-modal="true" aria-labelledby="shop-level-title" hidden>
+        <div class="shop-crew-panel">
+          <div class="shop-crew-heading">
+            <h2 id="shop-level-title">选择关卡</h2>
+            <button class="shop-close" type="button" aria-label="关闭选关">×</button>
+          </div>
+          <p id="shop-stars-summary" class="shop-stars-summary"></p>
+          <div class="shop-level-grid"></div>
+        </div>
+      </div>
+      <div class="shop-result" hidden>
+        <p id="shop-result-title"></p>
+        <p class="shop-mission-verdict" role="status" hidden>任务失败，未获得勋章</p>
+        <div class="shop-celebration" hidden>
+          <div class="shop-ribbons" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <span id="shop-result-note"></span>
+        <ul class="shop-result-stars" aria-label="本局星级"></ul>
+        <div class="shop-result-actions shop-mission-actions" hidden>
+          <button class="shop-mission-start" type="button"></button>
+          <button class="shop-mission-repair" type="button" hidden></button>
+          <button class="shop-mission-earned" type="button" hidden></button>
+        </div>
+        <span class="shop-mission-note" aria-live="polite" hidden></span>
+        <div class="shop-result-actions">
+          <button class="shop-inspect" type="button" hidden>看楼层</button>
+          <button class="shop-again" type="button" hidden>再玩一次</button>
+          <button class="shop-forward" type="button" hidden>回地图</button>
+        </div>
+        <div class="shop-result-actions shop-share-actions">
+          <button class="shop-share" type="button">截图分享</button>
+        </div>
+        <span class="shop-share-status" aria-live="polite"></span>
+      </div>
+      <p class="shop-mission-progress" role="status" hidden></p>
+      <div class="shop-overlay shop-cocoa-intro" role="dialog" aria-modal="true" aria-labelledby="shop-cocoa-title" hidden>
+        <div class="shop-crew-panel shop-badge-panel">
+          <h2 id="shop-cocoa-title">放巧克力</h2>
+          <p>打开塔顶阀门，让巧克力顺着管道流进底座。</p>
+          <p class="shop-cocoa-check" role="status"></p>
+          <div class="shop-result-actions">
+            <button class="shop-cocoa-repair" type="button" hidden></button>
+            <button class="shop-cocoa-release" type="button">放巧克力</button>
+          </div>
+        </div>
+      </div>
+      <div class="shop-overlay shop-badge-popup" role="dialog" aria-modal="true" aria-labelledby="shop-badge-title" hidden>
+        <div class="shop-crew-panel shop-badge-panel" tabindex="-1">
+          <div class="shop-rabbit-reveal" hidden>
+            <img class="shop-rabbit-clean" alt="恢复原样的小兔子">
+            <img class="shop-rabbit-coated" alt="">
+          </div>
+          <p class="shop-rabbit-status" hidden>巧克力正在褪去…</p>
+          <div class="shop-badge-details">
+            <img class="shop-badge-art" alt="">
+            <h2 id="shop-badge-title"></h2>
+            <p class="shop-badge-note"></p>
+            <button class="shop-badge-close" type="button">收下徽章</button>
+          </div>
+        </div>
+      </div>
+      <div class="shop-inspect-nav" aria-label="楼层细节" hidden>
+        <p class="shop-inspect-label" aria-live="polite"></p>
+        <div class="shop-inspect-floors" id="shop-inspect-floors" aria-label="按楼层号定位" hidden></div>
+        <div class="shop-inspect-actions">
+          <button type="button" data-inspect="previous">低一层</button>
+          <button type="button" data-inspect="pick" aria-controls="shop-inspect-floors" aria-expanded="false">选楼层</button>
+          <button type="button" data-inspect="next">高一层</button>
+          <button type="button" data-inspect="close">返回</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="shop-controls" inert hidden>
+      <div class="shop-action-row">
+        <div class="shop-next">
+          <canvas width="46" height="34" aria-hidden="true"></canvas>
+          <div>
+            <span>待放楼层</span>
+            <strong id="shop-next-label">—</strong>
+          </div>
+        </div>
+        <button class="shop-drop" type="button" disabled><span aria-hidden="true">↓</span> 放下楼层</button>
+      </div>
+      <p class="shop-status" aria-live="polite">正在准备楼层。</p>
+      <div class="shop-tools" aria-label="救场操作">
+        <button data-tool="undo" type="button" disabled><span aria-hidden="true">↶</span>撤回 <b>2</b></button>
+        <button data-tool="align" type="button" title="每次只对齐一层" disabled><span aria-hidden="true">⇥</span>对齐 <b>2</b></button>
+        <button data-tool="hint" type="button" title="每个世界一张，提示当前楼层，放下即结束" disabled>提醒卡 <b>1</b></button>
+        <button data-tool="restart" type="button"><span aria-hidden="true">↻</span>重开 <b>1</b></button>
+      </div>
+    </footer>
+    <div class="shop-entry" role="dialog" aria-modal="true" aria-labelledby="shop-entry-title" hidden>
+      <div class="shop-entry-panel">
+        <h2 id="shop-entry-title">
+          <img class="shop-game-logo" src="品牌/叠叠大陆.webp" alt="叠叠大陆" width="720" height="274" fetchpriority="high">
+        </h2>
+        <p class="shop-entry-status" role="status">正在准备游戏…</p>
+        <div class="shop-save-list" aria-label="游戏存档" hidden></div>
+        <div class="shop-mode-choices" hidden>
+          <button class="shop-entry-start" type="button"><strong>世界模式</strong><small>走进工地，逐栋重建</small></button>
+          <button class="shop-entry-endless" type="button"><strong>无尽闯关</strong><small>盖好一栋，直接挑战下一关</small></button>
+        </div>
+        <button class="shop-entry-back shop-entry-fresh" type="button" hidden>从废墟重新开始</button>
+        <button class="shop-entry-back shop-entry-saves" type="button" hidden>换存档</button>
+        <button class="shop-entry-retry" type="button" hidden>重试</button>
+        <button class="shop-entry-back" type="button" hidden>返回</button>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

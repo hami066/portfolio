@@ -1,0 +1,132 @@
+/* Reading hierarchy: stronger ZhongSong headings, regular Song body text. */
+:root{
+  --body:"STSong","华文宋体",serif;
+  --display:"STZhongsong","华文中宋",serif;
+  --reading-size:18px;
+  --label-size:16px;
+  --caption-size:14px;
+}
+body{font-size:var(--reading-size);line-height:1.7}
+#app :is(h1,h2,h3,h4,h5,h6){font-family:var(--display);font-weight:400}
+#app :is(p,li,dd,dt,blockquote){font-size:17px;line-height:1.85}
+#app :is(input,select,textarea){font-family:var(--body);font-size:17px;line-height:1.7}
+#app :is(button,.primary,.button-secondary,.action-link){font-family:var(--body);font-size:17px;line-height:1.5}
+#app :is(.page-heading h1,.detail-title h1){font-size:36px;line-height:1.35;letter-spacing:0}
+#app :is(.section-title,.source-sheet h2){font-size:26px;line-height:1.5}
+#app :is(.panel h2,.thin-panel h2,.tool-settings h2,.report-controls h2){font-size:22px;line-height:1.5}
+#app :is(.panel h3,.thin-panel h3,.source-sheet h3,.report-content h3,.quiet-title){font-size:20px;line-height:1.6}
+#app :is(.page-heading p,.body-copy,.source-sheet p,.source-quote,.note-bar,.failure-panel p,.comment-block p){font-size:18px;line-height:1.85}
+#app :is(.generic-row p,.connection-card p,.preference-row p,.report-row p,.tool-row p,.review-card p,.timeline-item p,.report-content p,.report-content li,.report-progress p){font-size:17px;line-height:1.85}
+#app :is(.header-nav>a,.header-nav .nav-label){font-family:var(--body);font-size:18px;line-height:28px}
+#app .header .brand-cn{font-family:var(--display)}
+#app :is(.cap-link,.catalog-tool){font-family:var(--body);font-size:20px;line-height:1.5}
+#app .catalog-title{font-size:32px}
+#app .catalog-heading h1{font-size:34px;line-height:1.4}
+#app .catalog-desc{font-size:18px;line-height:1.85;max-width:620px}
+#app .catalog-subheading{font-size:17px;line-height:1.7;margin-top:26px}
+#app .catalog-tool{padding:12px 0;min-height:54px}
+#app .group-name{font-family:var(--body);font-size:16px;line-height:1.6}
+#app .revised-home .cap-link{font-size:20px;line-height:1.5;padding:8px 0}
+#app .section-intro h2{font-size:22px}
+#app .section-intro a{font-size:16px}
+#app .workspace{grid-template-columns:248px minmax(0,1fr)}
+#app .side-nav{padding-left:32px;padding-right:24px}
+#app .side-project{font-size:16px}
+#app .side-project strong{font-size:17px;line-height:1.7;font-family:var(--display)}
+#app .side-project em{font-size:16px}
+#app .side-nav .cap-link{font-size:17px;line-height:1.6;padding:10px 0}
+#app .side-nav .group-name{font-size:16px}
+#app :is(.form-block label,.field-label,.field label,.settings-summary,.meta-list){font-size:16px;line-height:1.8}
+#app .form-block label{display:block}
+#app :is(.form-block input,.form-block select){min-height:48px}
+#app .form-block textarea{min-height:118px}
+#app .clean-table{font-family:var(--body);font-size:17px;line-height:1.75}
+#app .clean-table th{font-size:16px;line-height:1.7}
+#app .clean-table td{font-size:17px;line-height:1.8}
+#app .clean-table td strong{font-family:var(--body);font-size:17px;line-height:1.7}
+#app .clean-table td small{font-size:16px;line-height:1.7}
+#app :is(.meta-list dd,.meta-list dt){font-size:16px}
+#app :is(.horizontal-tabs,.horizontal-tabs a,.filter-button,.search-filters button,.work-tab,.choice,.angle-pick){font-size:16px;line-height:1.65}
+#app :is(.badge,.sample-pill,.review-note,.tool-caption,.tool-stage-note,.subhead-row small,.image-caption,.asset-card p,.reference-card p,.queue-item p,.timeline-item small,.preview-label,.report-draft,.eyebrow,.footer-line,.gallery-footer,.gallery-section-title p,.card-actions,.card-actions a,.home-option-bar,.home-option-bar a,.sample-note,.failure-code,.settings-summary,.workflow-foot,.workflow-foot a,.steps,.steps a){font-size:16px;line-height:1.75}
+#app :is(.breadcrumb,.breadcrumb a,.form-footer,.form-footer p,.tool-strip,.subhead-row,.file-tree li,.task-summary,.info-list small,.check-list li,.check-list li span:last-child,.review-switcher,.review-switcher a,.lightbox-bar){font-size:16px;line-height:1.7}
+#app .queue-item h3{font-size:20px}
+#app .story-grid h3{font-size:19px}
+#app .story-grid p{font-size:16px;line-height:1.8}
+#app .tool-row h2{font-size:22px;line-height:1.5}
+#app .generic-row h2{font-size:23px;line-height:1.5}
+#app .asset-card h2{font-size:20px;line-height:1.5}
+#app .report-progress>h2{font-size:30px;line-height:1.5}
+#app .report-data span{font-size:16px}
+#app .gallery-heading h1{font-size:38px;line-height:1.4}
+#app .gallery-heading p{font-size:18px;line-height:1.85}
+#app .gallery-section-title h2{font-size:28px}
+#app .preview-card h3{font-size:20px;line-height:1.6}
+#app .gallery-toc a{font-size:16px;line-height:1.7}
+#app .search-input-shell input{height:52px;font-size:19px}
+#app .search-submit{width:60px;height:52px}
+#app .project-search>label{font-size:17px}
+#app .page-main #search-result-list h2{font-size:23px;line-height:1.5}
+#app .page-main #search-result-list p{font-size:16px}
+#app .hero-source{font-size:16px}
+#app .hero-project-actions .continue-project{font-size:16px}
+#app .hero-project-actions .hero-action{font-size:19px}
+#app .structure-header h1{font-size:40px}
+#app .structure-header p{font-size:18px}
+#app .structure-main .group-name{font-size:19px}
+#app .architecture-item h2{font-size:28px}
+#app .architecture-item p{font-size:17px;max-width:none}
+#app .info-list strong{font-size:18px}
+#app .info-list small{font-size:16px}
+#app :is(.split-main,.wide-split,.task-detail-split,.columns-two,.columns-three,.studio-tool,.tool-grid,.detail-builder)>*{min-width:0}
+#app .task-table .row-between{flex-wrap:wrap;gap:12px}
+#app .breadcrumb{flex-wrap:wrap;gap:8px 12px}
+#app .breadcrumb>a,#app .breadcrumb>span{flex:none}
+@media(max-width:1100px) and (min-width:761px){
+  #app .workspace{grid-template-columns:216px minmax(0,1fr)}
+  #app .side-nav{padding-left:24px;padding-right:20px}
+  #app .side-nav .cap-link{font-size:16px}
+  #app .studio-tool{grid-template-columns:minmax(0,1fr)}
+  #app .tool-settings{padding:24px 0 0;border-left:0;border-top:1px solid var(--line)}
+  #app .catalog-tool-columns{grid-template-columns:minmax(0,1fr)}
+  #app .catalog-tool{font-size:19px}
+  #app .catalog-desc{font-size:17px}
+  #app .catalog-left{padding-left:26px;padding-right:20px}
+  #app .catalog-left .cap-link{font-size:18px}
+}
+@media(max-width:760px){
+  #app .workspace{display:block}
+  #app .side-nav{padding:20px}
+  #app .side-nav .cap-link{font-size:16px;line-height:1.6}
+  #app .side-project strong{font-size:16px}
+  #app :is(.page-heading h1,.detail-title h1){font-size:30px}
+  #app .header .header-nav>a{font-size:16px}
+  #app .header .header-nav .nav-label{font-size:16px;line-height:24px}
+  #app .catalog-title{font-size:30px}
+  #app .catalog-heading h1{font-size:30px}
+  #app .catalog-tool-columns{grid-template-columns:minmax(0,1fr)}
+  #app .catalog-tool{font-size:20px;min-height:52px}
+  #app .catalog-left .cap-link{font-size:20px}
+  #app .page-main{padding:24px 20px}
+  #app .report-controls{grid-template-columns:minmax(0,1fr)}
+  #app .report-controls h2{grid-column:auto}
+  #app .hero-bottom{align-items:flex-end;gap:18px}
+  #app .hero-project-actions{gap:12px}
+  #app .glass-hero .eyebrow{font-size:16px}
+  #app .hero-source{font-size:16px}
+  #app .hero-project-actions .continue-project{font-size:16px}
+  #app .hero-project-actions .hero-action{font-size:16px}
+  #app .gallery-main{padding:24px 20px}
+  #app .gallery-heading h1{font-size:30px}
+  #app .gallery-heading p{font-size:17px}
+  #app .gallery-section-title{flex-wrap:wrap;gap:8px}
+  #app .gallery-section-title h2{font-size:25px}
+  #app .card-actions{flex-wrap:wrap}
+  #app .footer-line{gap:20px;flex-wrap:wrap}
+  #app .home-option-bar{gap:14px;flex-wrap:wrap}
+  #app .review-switcher{flex-wrap:wrap;gap:15px}
+}
+@media(max-width:480px){
+  #app .glass-hero.hero{height:570px}
+  #app .hero-bottom{flex-direction:column;align-items:stretch;gap:16px}
+  #app .hero-project-actions{flex-direction:row;align-items:center;justify-content:space-between;gap:10px}
+}

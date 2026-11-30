@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070a13">
+  <title>李洁 · 霁野作品集</title>
+  <link rel="stylesheet" href="cover-techtext.css?v=13">
+  <link rel="stylesheet" href="cover-falling-text.css?v=2">
+  <link rel="stylesheet" href="cover-folder.css?v=12">
+  <link rel="stylesheet" href="portfolio-scroll.css?v=32">
+  <link rel="stylesheet" href="poster-portrait-light.css?v=1">
+  <script src="cover-neon-logo.js?v=1" defer></script>
+  <script src="cover-techtext.js?v=7" defer></script>
+  <script src="cover-halftone.js?v=5" defer></script>
+  <script src="cover-neon-glyphs.js?v=10" defer></script>
+  <script src="project-shape-waves.js?v=3" defer></script>
+  <script src="vendor/matter-0.20.0.min.js" defer></script>
+  <script src="cover-falling-text.js?v=2" defer></script>
+  <script src="cover-folder.js?v=5" defer></script>
+  <script src="portfolio-scroll.js?v=5" defer></script>
+  <script src="project-pixel-cards.js?v=2" defer></script>
+  <script src="project-holo-cards.js?v=4" defer></script>
+  <script src="project-slide-commit.js?v=3" defer></script>
+  <script src="about-gradient-ascii.js?v=2" defer></script>
+  <script src="about-rotating-title.js?v=7" defer></script>
+</head>
+<body>
+  <main class="portfolio-stack">
+  <div class="portfolio-stack__cover">
+  <section class="cover" aria-label="封面">
+    <img class="cover-art" src="assets/cover-refined.png" alt="" fetchpriority="high" width="3344" height="1882">
+    <div class="cover-neon-glyphs" aria-hidden="true">
+      <div class="cover-neon-glyphs__field"><canvas></canvas></div>
+    </div>
+    <canvas class="cover-halftone" aria-hidden="true" hidden></canvas>
+    <img class="cover-shading" src="assets/cover-shading.png" alt="" width="3344" height="1882">
+    <h1 class="cover-title">
+      <span class="tech-text" role="img" aria-label="Hi! I&#x27;M@LIJIE">
+        <span class="title-fallback" aria-hidden="true">Hi! I&#x27;M@LIJIE</span>
+        <canvas class="tech-text-canvas" aria-hidden="true"></canvas>
+        <canvas class="cover-neon-logo" aria-hidden="true"></canvas>
+      </span>
+    </h1>
+    <div class="falling-text">
+      <p class="falling-text__text">
+        <span class="falling-text__piece" data-piece data-highlight>#</span>
+        <span class="falling-text__piece" data-piece data-highlight>AIGC</span>
+        <span class="falling-text__piece" data-piece>COMFYUI工作流</span>
+        <span class="falling-text__piece" data-piece>LORA训练</span>
+        <span class="falling-text__piece" data-piece data-highlight>Vibe Coding</span>
+        <span class="falling-text__piece" data-piece>插画设计</span>
+        <span class="falling-text__piece" data-piece>静态or动态？</span>
+        <span class="falling-text__piece" data-piece>一个</span>
+        <span class="falling-text__piece" data-piece>不止于视觉的</span>
+        <span class="falling-text__piece" data-piece>视觉设计师</span>
+        <span class="falling-text__piece" data-piece>^-^@</span>
+      </p>
+      <button class="falling-text__trigger" type="button" aria-label="让顶部文字落下" hidden></button>
+    </div>
+    <p class="cover-contact"><span>TEL:</span> 13663079653（微信同号）</p>
+    <div class="cover-folder">
+      <span class="cover-folder__back" aria-hidden="true"><span>作品集</span></span>
+      <ul class="cover-folder__cards" id="cover-folder-cards" aria-label="作品预览" inert>
+        <li data-chapter="about"><a href="#about" draggable="false">
+          <span>个人简介</span>
+          <img src="assets/project-13.webp" alt="" decoding="async" draggable="false">
+        </a></li>
+        <li data-chapter="digital-human"><a href="project.html?id=1" draggable="false">
+          <span>菜鸟 · 数字人服务官</span>
+          <img src="assets/chapter-digital-human.png" alt="" decoding="async" draggable="false">
+        </a></li>
+        <li data-chapter="prism"><a href="project.html?id=2" draggable="false">
+          <span><span>Prism AI ·</span> <wbr><span>视觉设计工坊</span></span>
+          <img src="assets/chapter-prism.png" alt="" decoding="async" draggable="false">
+        </a></li>
+        <li data-chapter="chick"><a href="project.html?id=3" draggable="false">
+          <span><span>蚂蚁庄园 ·</span> <wbr><span>视觉生产 Agent</span></span>
+          <img src="assets/chapter-ant-farm.png" alt="" decoding="async" draggable="false">
+        </a></li>
+        <li data-chapter="selected-works"><a href="project.html?id=4" draggable="false">
+          <span>部分过往作品</span>
+          <img src="assets/more-work-partial.png" alt="" decoding="async" draggable="false">
+        </a></li>
+        <li data-chapter="lora-training"><a href="project.html?id=5" draggable="false">
+          <span>LoRA 训练及本地部署</span>
+          <img src="assets/more-work-lora.png" alt="" decoding="async" draggable="false">
+        </a></li>
+        <li data-chapter="vibe-coding"><a href="project.html?id=6" draggable="false">
+          <span>Vibe Coding</span>
+          <img src="assets/more-work-vibe.png" alt="" decoding="async" draggable="false">
+        </a></li>
+      </ul>
+      <span class="cover-folder__front" aria-hidden="true"></span>
+      <button class="cover-folder__trigger" type="button" aria-label="作品集"
+        aria-expanded="false" aria-controls="cover-folder-cards"></button>
+      <span class="cover-folder__hint" aria-hidden="true">
+        <svg viewBox="0 0 28 32" focusable="false">
+          <path d="M3 2.5 24.5 20.2 15.3 20.8 11.9 29 3 2.5Z"
+            fill="#fff" stroke="#0b203a" stroke-width="2" stroke-linejoin="round"/>
+        </svg>
+      </span>
+    </div>
+  </section>
+  </div>
+
+  <section class="portfolio-screen portfolio-screen--about" id="about" aria-labelledby="about-title">
+    <div class="about-ascii" aria-hidden="true"><canvas></canvas></div>
+    <div class="portfolio-screen__content">
+      <h2 class="portfolio-highlight-title" id="about-title" aria-label="我的个人介绍">
+        <span class="about-title__prefix" aria-hidden="true"><span class="about-title__ink">我的</span><span class="about-title__baseline"></span></span>
+        <span class="about-title__badge" aria-hidden="true">
+          <span class="about-title__word" data-current><span class="about-title__ink">个人介绍</span><span class="about-title__baseline"></span></span>
+          <span class="about-title__word" lang="en"><span class="about-title__ink">Personal Introduction</span><span class="about-title__baseline"></span></span>
+        </span>
+      </h2>
+      <figure class="about-art">
+        <img class="portfolio-screen__art" src="assets/project-13-lossless.webp" width="2315" height="1016" loading="lazy" decoding="async" alt="李洁的蓝色个人简介文件夹，含个人照片、履历、项目经历和软件技能">
+      </figure>
+    </div>
+  </section>
+
+  <section class="portfolio-screen portfolio-screen--projects" id="featured-projects" aria-labelledby="featured-projects-title">
+    <div class="project-shape-waves" data-text="AIGC" aria-hidden="true"><canvas></canvas></div>
+    <span class="project-grid__anchor" id="digital-human" aria-hidden="true"></span>
+    <span class="project-grid__anchor" id="prism" aria-hidden="true"></span>
+    <span class="project-grid__anchor" id="chick" aria-hidden="true"></span>
+    <h2 class="portfolio-highlight-title" id="featured-projects-title" aria-label="我的 AIGC 项目">
+      <span class="about-title__prefix" aria-hidden="true"><span class="about-title__ink">我的</span><span class="about-title__baseline"></span></span>
+      <span class="about-title__badge" aria-hidden="true">
+        <span class="about-title__word" data-current><span class="about-title__ink"><span class="about-title__run">AIGC</span> <span class="about-title__run">项目</span></span><span class="about-title__baseline"></span></span>
+        <span class="about-title__word" lang="en"><span class="about-title__ink">AIGC Project</span><span class="about-title__baseline"></span></span>
+      </span>
+    </h2>
+    <ul class="project-grid">
+      <li class="project-card project-card--digital">
+        <div class="project-card__surface">
+          <span class="project-card__edge" aria-hidden="true"></span>
+          <div class="project-card__art">
+            <img src="assets/chapter-digital-human.png" width="1300" height="823" loading="lazy" decoding="async" alt="菜鸟裹裹数字人服务官海报">
+            <canvas class="project-card__pixels" aria-hidden="true"></canvas>
+          </div>
+          <div class="project-card__actions">
+            <a href="project.html?id=1" class="project-card__link slide-commit" aria-label="查看作品：菜鸟裹裹数字人服务官">
+              <span class="slide-commit__label">查看作品</span>
+              <span class="slide-commit__capsule" aria-hidden="true">
+                <span class="slide-commit__handle">
+                  <svg class="slide-commit__arrow" viewBox="0 0 24 24" focusable="false"><path d="M5 12h13m-5-5 5 5-5 5"/></svg>
+                  <svg class="slide-commit__check" viewBox="0 0 24 24" focusable="false"><path d="m5 12 4.5 4.5L19 7"/></svg>
+                </span>
+              </span>
+            </a>
+          </div>
+        </div>
+      </li>
+      <li class="project-card project-card--prism">
+        <div class="project-card__surface">
+          <span class="project-card__edge" aria-hidden="true"></span>
+          <div class="project-card__art">
+            <img src="assets/chapter-prism.png" width="1080" height="1247" loading="lazy" decoding="async" alt="Prism AI 电商设计视觉工坊海报">
+            <canvas class="project-card__pixels" aria-hidden="true"></canvas>
+          </div>
+          <div class="project-card__actions">
+            <a href="project.html?id=2" class="project-card__link slide-commit" aria-label="查看作品：Prism AI 电商视觉工坊">
+              <span class="slide-commit__label">查看作品</span>
+              <span class="slide-commit__capsule" aria-hidden="true">
+                <span class="slide-commit__handle">
+                  <svg class="slide-commit__arrow" viewBox="0 0 24 24" focusable="false"><path d="M5 12h13m-5-5 5 5-5 5"/></svg>
+                  <svg class="slide-commit__check" viewBox="0 0 24 24" focusable="false"><path d="m5 12 4.5 4.5L19 7"/></svg>
+                </span>
+              </span>
+            </a>
+          </div>
+        </div>
+      </li>
+      <li class="project-card project-card--chick">
+        <div class="project-card__surface">
+          <span class="project-card__edge" aria-hidden="true"></span>
+          <div class="project-card__art">
+            <img src="assets/chapter-ant-farm.png" width="1920" height="1337" loading="lazy" decoding="async" alt="蚂蚁庄园夏日甜心大作战海报">
+            <canvas class="project-card__pixels" aria-hidden="true"></canvas>
+          </div>
+          <div class="project-card__actions">
+            <a href="project.html?id=3" class="project-card__link slide-commit" aria-label="查看作品：蚂蚁庄园视觉生产 Agent">
+              <span class="slide-commit__label">查看作品</span>
+              <span class="slide-commit__capsule" aria-hidden="true">
+                <span class="slide-commit__handle">
+                  <svg class="slide-commit__arrow" viewBox="0 0 24 24" focusable="false"><path d="M5 12h13m-5-5 5 5-5 5"/></svg>
+                  <svg class="slide-commit__check" viewBox="0 0 24 24" focusable="false"><path d="m5 12 4.5 4.5L19 7"/></svg>
+                </span>
+              </span>
+            </a>
+          </div>
+        </div>
+      </li>
+    </ul>
+    <a class="project-next-screen" href="#selected-works" aria-label="下一页：更多作品">
+      <svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false">
+        <path d="M512 102.4a409.6 409.6 0 1 0 409.6 409.6A409.6 409.6 0 0 0 512 102.4z m0 759.808A350.208 350.208 0 1 1 862.208 512 350.592 350.592 0 0 1 512 862.208z"/>
+        <path d="M641.408 556.288l-99.712 99.712v-359.68a29.696 29.696 0 1 0-59.392 0v359.68l-99.712-99.712a29.696 29.696 0 0 0-41.984 41.984l150.4 150.4a40.576 40.576 0 0 0 4.48 3.712l2.176 1.152a32.384 32.384 0 0 0 2.944 1.536l2.944 0.896 2.688 0.768a25.6 25.6 0 0 0 11.52 0l2.688-0.768 2.944-0.896a32.384 32.384 0 0 0 2.944-1.536l2.176-1.152a40.576 40.576 0 0 0 4.48-3.712l150.4-150.4a29.696 29.696 0 0 0-41.984-41.984z"/>
+      </svg>
+    </a>
+  </section>
+
+  <section class="portfolio-screen portfolio-screen--projects portfolio-screen--more-work" id="selected-works" aria-labelledby="selected-works-title">
+    <div class="project-shape-waves" data-text="DESIGN" aria-hidden="true"><canvas></canvas></div>
+    <h2 class="portfolio-highlight-title" id="selected-works-title" aria-label="更多作品">
+      <span class="about-title__badge" aria-hidden="true">
+        <span class="about-title__word" data-current><span class="about-title__ink">更多作品</span><span class="about-title__baseline"></span></span>
+        <span class="about-title__word" lang="en"><span class="about-title__ink">More Work</span><span class="about-title__baseline"></span></span>
+      </span>
+    </h2>
+    <ul class="project-grid">
+      <li class="project-card project-card--digital">
+        <div class="project-card__surface">
+          <span class="project-card__edge" aria-hidden="true"></span>
+          <div class="project-card__art">
+            <img src="assets/more-work-partial.png" width="1575" height="998" loading="lazy" decoding="async" alt="部分过往作品海报">
+            <canvas class="project-card__pixels" aria-hidden="true"></canvas>
+          </div>
+          <div class="project-card__actions">
+            <a href="project.html?id=4" class="project-card__link slide-commit" aria-label="查看作品：部分过往作品">
+              <span class="slide-commit__label">查看作品</span>
+              <span class="slide-commit__capsule" aria-hidden="true">
+                <span class="slide-commit__handle">
+                  <svg class="slide-commit__arrow" viewBox="0 0 24 24" focusable="false"><path d="M5 12h13m-5-5 5 5-5 5"/></svg>
+                  <svg class="slide-commit__check" viewBox="0 0 24 24" focusable="false"><path d="m5 12 4.5 4.5L19 7"/></svg>
+                </span>
+              </span>
+            </a>
+          </div>
+        </div>
+      </li>
+      <li class="project-card project-card--prism" id="lora-training">
+        <div class="project-card__surface">
+          <span class="project-card__edge" aria-hidden="true"></span>
+          <div class="project-card__art project-card__art--wide">
+            <img src="assets/more-work-lora.png" width="1920" height="717" loading="lazy" decoding="async" alt="LoRA 训练及本地部署海报">
+            <img class="project-card__portrait-light" src="assets/more-work-lora.png" width="1920" height="717" loading="lazy" decoding="async" alt="" aria-hidden="true">
+            <canvas class="project-card__pixels" aria-hidden="true"></canvas>
+          </div>
+          <div class="project-card__actions">
+            <a href="project.html?id=5" class="project-card__link slide-commit" aria-label="查看作品：LoRA 训练及本地部署">
+              <span class="slide-commit__label">查看作品</span>
+              <span class="slide-commit__capsule" aria-hidden="true">
+                <span class="slide-commit__handle">
+                  <svg class="slide-commit__arrow" viewBox="0 0 24 24" focusable="false"><path d="M5 12h13m-5-5 5 5-5 5"/></svg>
+                  <svg class="slide-commit__check" viewBox="0 0 24 24" focusable="false"><path d="m5 12 4.5 4.5L19 7"/></svg>
+                </span>
+              </span>
+            </a>
+          </div>
+        </div>
+      </li>
+      <li class="project-card project-card--chick" id="vibe-coding">
+        <div class="project-card__surface">
+          <span class="project-card__edge" aria-hidden="true"></span>
+          <div class="project-card__art project-card__art--wide">
+            <img src="assets/more-work-vibe.png" width="1920" height="806" loading="lazy" decoding="async" alt="Vibe Coding海报">
+            <img class="project-card__portrait-light" src="assets/more-work-vibe.png" width="1920" height="806" loading="lazy" decoding="async" alt="" aria-hidden="true">
+            <canvas class="project-card__pixels" aria-hidden="true"></canvas>
+          </div>
+          <div class="project-card__actions">
+            <a href="project.html?id=6" class="project-card__link slide-commit" aria-label="查看作品：Vibe Coding">
+              <span class="slide-commit__label">查看作品</span>
+              <span class="slide-commit__capsule" aria-hidden="true">
+                <span class="slide-commit__handle">
+                  <svg class="slide-commit__arrow" viewBox="0 0 24 24" focusable="false"><path d="M5 12h13m-5-5 5 5-5 5"/></svg>
+                  <svg class="slide-commit__check" viewBox="0 0 24 24" focusable="false"><path d="m5 12 4.5 4.5L19 7"/></svg>
+                </span>
+              </span>
+            </a>
+          </div>
+        </div>
+      </li>
+    </ul>
+  </section>
+  </main>
+</body>
+</html>

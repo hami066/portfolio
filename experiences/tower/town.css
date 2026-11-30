@@ -1,0 +1,236 @@
+body.dessert-demo-page #burger-shop.is-town {
+  width: min(100%, 414px, max(264px, calc((100dvh - 179px) * 480 / 552)));
+  min-width: 0;
+  max-width: none;
+  overflow: visible;
+}
+
+#burger-shop.is-town .shop-entry { grid-template-rows: min(100%, calc(100dvh - 16px)) 1fr; }
+
+#burger-shop .town-screen {
+  --town-line: #667d6e;
+  --town-paper: #f7eed3;
+  --town-accent: #e5b164;
+  --town-tab: #e6ebc8;
+  background: var(--town-paper);
+}
+#burger-shop .town-screen[data-world="fantasy"] {
+  --town-line: #6c6582;
+  --town-paper: #f1e8dc;
+  --town-accent: #e3b67c;
+  --town-tab: #ebe0ef;
+}
+#burger-shop .town-screen[data-light="daylight"] {
+  --town-line: #77875d;
+  --town-paper: #fff4d5;
+  --town-accent: #f3c36b;
+  --town-tab: #e4ebc5;
+}
+#burger-shop .town-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 15px 11px;
+  border-bottom: 2px solid var(--edge);
+}
+#burger-shop .town-heading, #burger-shop .town-options { display: flex; gap: 10px; align-items: center; }
+#burger-shop .town-heading h1 { font-size: clamp(20px, 4.6vw, 28px); }
+#burger-shop .town-region { color: var(--subtle); font-size: 12px; }
+#burger-shop .town-mark {
+  position: relative;
+  width: 34px;
+  height: 38px;
+  background: #b35d59;
+  clip-path: polygon(10% 0,90% 0,90% 10%,100% 10%,100% 82%,50% 100%,0 82%,0 10%,10% 10%);
+  box-shadow: inset 0 0 0 3px #e4a480, inset 0 0 0 5px #803d43;
+}
+#burger-shop [data-world="fantasy"] .town-mark { background: #645987; box-shadow: inset 0 0 0 3px #b4a2bf, inset 0 0 0 5px #483e68; }
+#burger-shop [data-light="daylight"] .town-mark { background: #6085a3; box-shadow: inset 0 0 0 3px #f1d58c, inset 0 0 0 5px #3b607f; }
+#burger-shop .town-mark::after {
+  content: "";
+  position: absolute;
+  inset: 8px 7px 10px;
+  background: #fff0bb;
+  clip-path: polygon(10% 0,30% 0,30% 20%,40% 20%,40% 0,60% 0,60% 20%,70% 20%,70% 0,90% 0,90% 100%,61% 100%,61% 67%,39% 67%,39% 100%,10% 100%);
+}
+#burger-shop .town-crew { position: relative; z-index: 5; }
+#burger-shop .town-crew summary, #burger-shop .town-mode-button {
+  list-style: none;
+  cursor: pointer;
+  padding: 7px 9px;
+  background: var(--town-tab);
+  border: 1px solid var(--town-line);
+  box-shadow: 0 2px var(--town-line);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+#burger-shop .town-mode-button { min-height: 32px; }
+#burger-shop .shop-entry-panel:has(.shop-mode-choices:not([hidden])) { width: min(100%, 310px); }
+#burger-shop .shop-mode-choices { display: grid; gap: 8px; margin-top: 12px; }
+#burger-shop .shop-entry .shop-mode-choices button {
+  display: grid;
+  text-align: left;
+  margin: 0;
+  min-height: 48px;
+  padding: 5px 10px;
+}
+#burger-shop .shop-entry .shop-entry-start {
+  background: #dce8c4;
+  box-shadow: inset 0 2px #ebf2d6, 0 3px #718270;
+}
+#burger-shop .shop-mode-choices strong { font-size: 15px; }
+#burger-shop .shop-mode-choices small { font-size: 11px; font-weight: 550; }
+#burger-shop .town-crew summary::-webkit-details-marker { display: none; }
+#burger-shop .town-options .shop-sound { width: 32px; height: 32px; margin: 0; }
+#burger-shop .town-crew-list {
+  position: absolute;
+  inset: calc(100% + 7px) 0 auto auto;
+  display: grid;
+  grid-template-columns: repeat(2, 66px);
+  gap: 4px;
+  border: 2px solid var(--edge);
+  padding: 5px;
+  background: var(--town-paper);
+  box-shadow: 0 3px var(--town-line);
+}
+#burger-shop .town-crew-list button { border: 1px solid #b7aa85; background: #fff6df; font-size: 12px; }
+#burger-shop .town-crew-list button[aria-pressed="true"] { background: #edc780; border-color: #8c6844; }
+#burger-shop .town-crew-list canvas { display: block; width: 44px; margin: auto; }
+
+#burger-shop .town-board { position: relative; }
+#burger-shop .town-map { display: block; width: 100%; height: auto; aspect-ratio: 480 / 552; cursor: crosshair; touch-action: manipulation; }
+#burger-shop .town-sites { position: absolute; inset: 0; pointer-events: none; }
+#burger-shop .town-site {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  position: absolute;
+  left: var(--site-x);
+  top: var(--site-y);
+  transform: translate(-50%, 24%);
+  padding: 4px 7px;
+  min-height: 27px;
+  border: 1px solid #574e43;
+  background: #f8edcf;
+  box-shadow: inset 0 2px #fff8e4, 0 2px #554e3e;
+  font-size: clamp(11px, 2.8vw, 13px);
+  font-weight: 750;
+  white-space: nowrap;
+  pointer-events: auto;
+}
+#burger-shop .town-gate { transform: translate(42%, -93%); }
+#burger-shop .town-site i {
+  display: block;
+  width: 8px;
+  height: 8px;
+  background: #bb742e;
+  clip-path: polygon(0 0,100% 50%,0 100%);
+}
+#burger-shop .town-site[data-state="locked"] { background: #ded9c9; box-shadow: inset 0 2px #edeada, 0 2px #6e6c5d; }
+#burger-shop .town-site[data-state="locked"] i {
+  background: #6b6c67;
+  clip-path: polygon(24% 0,76% 0,76% 30%,100% 30%,100% 100%,0 100%,0 30%,24% 30%);
+}
+#burger-shop .town-site[data-state="complete"] i {
+  background: #38794e;
+  clip-path: polygon(0 44%,25% 44%,42% 67%,79% 4%,100% 21%,44% 100%);
+}
+#burger-shop .town-site[data-state="ready"] { background: #fce0a2; }
+#burger-shop .town-site[aria-current="location"]:not([data-state="locked"]) { background: #ffd48b; }
+#burger-shop .town-count {
+  position: absolute;
+  top: 9px;
+  left: 9px;
+  background: #f8efd6;
+  border: 1px solid #52665a;
+  padding: 4px 7px;
+  color: #3f594c;
+  font-weight: 750;
+  font-size: 11px;
+  pointer-events: none;
+}
+#burger-shop .town-pad {
+  display: flex;
+  gap: 3px;
+}
+#burger-shop .town-pad button {
+  min-height: 34px;
+  width: 32px;
+  padding: 0;
+  background: #e5ead1;
+  border: 1px solid #4c645f;
+  box-shadow: 0 2px #4c645f;
+  font-size: 16px;
+  font-weight: 850;
+  touch-action: none;
+}
+#burger-shop .town-pad button:active { translate: 0 2px; box-shadow: none; background: #ffd48b; }
+@media (pointer: fine) { #burger-shop :is(.town-pad, .town-help-touch) { display: none; } }
+@media (pointer: coarse) { #burger-shop .town-help-keys { display: none; } }
+
+#burger-shop .town-journal {
+  min-height: 72px;
+  padding: 8px 12px;
+  border-top: 2px solid var(--edge);
+}
+#burger-shop .town-kicker { color: #635043; font-size: 11px; font-weight: 750; }
+#burger-shop .town-task { margin: 1px 0; font-size: clamp(17px, 4.4vw, 22px); line-height: 1.15; }
+#burger-shop .town-note { margin-top: 4px; color: var(--subtle); line-height: 1.4; font-size: 12px; }
+#burger-shop .town-prompt {
+  width: min(calc(100% - 38px), 310px);
+  max-height: calc(100dvh - 30px);
+  padding: 17px 16px 18px;
+  border: 2px solid var(--edge);
+  color: var(--ink);
+  background: var(--town-paper);
+  box-shadow: 0 4px #4f6158, inset 0 0 0 3px #fff7e2;
+  text-align: center;
+}
+#burger-shop .town-prompt::backdrop { background: #24393caf; }
+#burger-shop .town-prompt h2 { font-size: clamp(18px, 4.7vw, 23px); line-height: 1.25; }
+#burger-shop .town-prompt p { margin-top: 9px; color: var(--subtle); font-size: 14px; }
+#burger-shop .town-prompt-actions { display: flex; gap: 8px; margin-top: 15px; }
+#burger-shop .town-prompt-actions button {
+  flex: 1;
+  min-height: 43px;
+  padding: 4px 6px;
+  font-weight: 800;
+  border: 2px solid #6c7959;
+  background: var(--town-tab);
+  box-shadow: 0 3px #8b9878;
+}
+#burger-shop .town-prompt-actions .town-confirm {
+  background: var(--town-accent);
+  border-color: #836244;
+  box-shadow: inset 0 2px #ffe3a7, 0 3px #8f704b;
+}
+#burger-shop .town-travel {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  border-top: 1px solid #d1c6ab;
+  padding: 5px 15px 7px;
+}
+#burger-shop .town-help { font-size: 11px; color: #586353; }
+#burger-shop .shop-field-nav .shop-map-button { --brick-top: #ebefd5; --brick: #d5dfba; --brick-edge: #6b7b56; }
+#burger-shop .shop-field-nav { gap: 6px; }
+@media (max-width: 360px) {
+  #burger-shop .town-journal { padding-inline: 8px; }
+  #burger-shop .town-header, #burger-shop .town-heading, #burger-shop .town-options { gap: 5px; }
+  #burger-shop .town-header { padding-inline: 7px; }
+  #burger-shop .town-mode-button, #burger-shop .town-crew summary { padding-inline: 6px; }
+  #burger-shop .town-pad button { width: 28px; min-height: 29px; }
+}
+@media (max-height: 360px) {
+  body.dessert-demo-page #burger-shop.is-town { margin-inline: auto; }
+  #burger-shop .town-header { padding: 5px 9px; }
+}
+@media (max-height: 250px) {
+  #burger-shop .shop-game-logo { max-height: 41px; }
+  #burger-shop .shop-mode-choices { margin-top: 5px; gap: 4px; }
+  #burger-shop .shop-entry .shop-mode-choices button { min-height: 33px; padding-block: 2px; }
+}

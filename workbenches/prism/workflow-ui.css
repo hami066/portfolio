@@ -1,0 +1,64 @@
+#app .wf-loading{padding:36px 0;color:var(--muted);font-size:18px}
+#app .wf-mode-switch{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+#app .wf-mode-switch button{font:400 20px/1.6 var(--body);border:1px solid var(--line);border-radius:30px;padding:10px 26px;min-height:50px}
+#app .wf-mode-switch button.active{background:var(--cyan);border-color:var(--cyan);color:#081215}
+#app .wf-service-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;padding:18px 0;border-bottom:1px solid var(--line);margin-bottom:26px;font-size:18px}
+#app .wf-service-bar p{margin:0}
+#app .wf-service-bar>div{display:flex;gap:24px;flex-wrap:wrap}
+#app .wf-service-bar a{color:var(--cyan);font-size:18px}
+#app .wf-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;align-items:start}
+#app .wf-input-panel,#app .wf-output-panel{min-width:0;border:1px solid var(--line);background:linear-gradient(135deg,#1d272ccc,#11171c);border-radius:16px;padding:28px}
+#app .wf-input-panel label,#app .wf-settings-form label{font:400 19px/1.7 var(--body);display:block;margin-bottom:20px;color:var(--text)}
+#app :is(.wf-input-panel,.wf-settings-form) :is(input:not([type=file]),select,textarea){display:block;background:#0b1116;color:var(--text);border:1px solid #ffffff38;border-radius:8px;width:100%;font:400 18px/1.7 var(--body);padding:12px 14px;margin-top:10px;min-height:50px}
+#app .wf-input-panel input[type=file]{max-width:100%;font:400 17px/1.7 var(--body);margin-top:12px;width:100%}
+#app .wf-input-panel input[type=file]::file-selector-button{font:inherit;color:#051317;background:var(--cyan);border:0;border-radius:20px;padding:6px 16px;margin-right:12px;cursor:pointer}
+#app .wf-input-panel textarea{min-height:150px;resize:vertical}
+#app .wf-upload-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;margin-bottom:26px}
+#app .wf-upload-field{min-width:0}
+#app .wf-upload-preview{border:1px dashed #ffffff45;border-radius:10px;min-height:160px;background:#080e12;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:14px;gap:12px}
+#app .wf-upload-preview>img{width:100%;height:200px;object-fit:contain}
+#app .wf-upload-preview p{overflow-wrap:anywhere;font-size:17px;text-align:center;color:var(--muted)}
+#app .wf-caption{font:400 17px/1.8 var(--body);color:var(--muted);display:block;overflow-wrap:anywhere}
+#app .wf-advanced{border-block:1px solid var(--line);padding:16px 0;margin:24px 0}
+#app .wf-advanced summary{font-size:19px;color:var(--cyan);cursor:pointer}
+#app .wf-advanced[open] summary{margin-bottom:20px}
+#app .wf-config-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+#app .wf-notes{border-left:2px solid var(--cyan);padding:0 0 0 18px;margin:24px 0}
+#app .wf-notes p{font-size:18px;margin:10px 0;line-height:1.8}
+#app .wf-form-actions{display:flex;gap:24px;align-items:center;flex-wrap:wrap;margin:24px 0 14px}
+#app .wf-form-actions a{font-size:18px;color:var(--cyan)}
+#app :is(.wf-input-panel,.wf-settings-form) button:disabled{opacity:.55;cursor:wait}
+#app :is(.wf-form-status,#wf-settings-status){font:400 18px/1.8 var(--body);color:var(--cyan);overflow-wrap:anywhere}
+#app .wf-output-panel h2{font-size:24px;margin:0}
+#app .wf-output-panel>.row-between{gap:20px;flex-wrap:wrap;padding-bottom:18px;border-bottom:1px solid var(--line)}
+#app .wf-result-empty{padding:50px 10px;min-height:360px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+#app .wf-result-empty>span{font-size:48px;color:var(--cyan)}
+#app .wf-result-empty h3{font-size:25px;margin:18px 0 12px}
+#app .wf-result-empty p{color:var(--muted);max-width:360px;font-size:18px}
+#app .wf-job-status{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:22px 0;font-size:17px}
+#app .wf-results{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;margin-top:20px}
+#app .wf-results figure{margin:0;min-width:0}
+#app .wf-results img{display:block;width:100%;max-height:600px;object-fit:contain;border-radius:10px;background:#070c10}
+#app .wf-results figcaption{font-size:17px;line-height:1.8;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:12px}
+#app .wf-results figcaption a{color:var(--cyan)}
+#app .wf-results pre{white-space:pre-wrap;overflow-wrap:anywhere;font:400 18px/1.8 var(--body)}
+#app .wf-settings-form{max-width:1280px;margin:28px auto 0}
+#app .wf-settings-form>.panel{margin-bottom:28px;padding:28px}
+#app .wf-settings-form h2{font-size:26px;margin-bottom:16px}
+#app .wf-settings-form .panel>p{margin-bottom:24px}
+#app .wf-binding-row{display:grid;grid-template-columns:minmax(0,1fr) 130px;gap:8px 24px;align-items:center;padding:22px 0;border-top:1px solid var(--line)}
+#app .wf-binding-row label{margin:0;min-width:0}
+#app .wf-binding-row label>.wf-caption{margin-top:8px}
+#app .wf-check-result{grid-column:1/-1;font-size:17px;color:var(--muted);overflow-wrap:anywhere}
+#app .wf-pending{padding:40px 0;max-width:920px}
+#app .wf-pending h2{font-size:30px;margin:14px 0 20px}
+#app .wf-pending p{font-size:20px;margin-bottom:26px}
+#app .wf-eyebrow{font-size:18px;color:var(--cyan)}
+#app .wf-queue-card{border:1px solid var(--line);border-radius:16px;padding:26px;background:#141c21;margin:24px 0}
+#app .wf-queue-card h2{font-size:25px}
+#app .wf-queue-card>.row-between{gap:18px;flex-wrap:wrap}
+#app .wf-queue-card>p{margin:14px 0}
+#app .wf-queue-thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:24px 0}
+#app .wf-queue-thumbs img{width:100%;height:160px;object-fit:contain;background:#080f13;border-radius:8px}
+@media(max-width:1100px){#app .wf-layout{grid-template-columns:minmax(0,1fr)}#app .wf-result-empty{min-height:220px}}
+@media(max-width:760px){#app :is(.wf-input-panel,.wf-output-panel,.wf-settings-form>.panel,.wf-queue-card){padding:22px}#app .wf-upload-grid,#app .wf-config-grid{grid-template-columns:minmax(0,1fr)}#app .wf-binding-row{grid-template-columns:minmax(0,1fr)}#app .wf-binding-row button{justify-self:start}#app .wf-mode-switch button{padding:9px 22px}#app .wf-queue-thumbs{grid-template-columns:repeat(2,minmax(0,1fr))}}
