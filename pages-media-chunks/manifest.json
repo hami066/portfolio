@@ -1,0 +1,28 @@
+[
+  {
+    "target": "assets/video-short-drama.mp4",
+    "size": 61867808,
+    "sha256": "6d46bd0a7a4e57ff1090d818dc364538247f24b8ca553d5f04cfa7ea939d37d9",
+    "parts": [
+      "video-short-drama.mp4.000",
+      "video-short-drama.mp4.001",
+      "video-short-drama.mp4.002",
+      "video-short-drama.mp4.003",
+      "video-short-drama.mp4.004"
+    ]
+  },
+  {
+    "target": "experiences/screenshot-to-source/screenshot-to-source-windows-x64.zip",
+    "size": 83211952,
+    "sha256": "7ce5304435d829afde3be718b1f05f4aa59ebf244037270cb39e4e79d8ba2d10",
+    "parts": [
+      "screenshot-to-source-windows-x64.zip.000",
+      "screenshot-to-source-windows-x64.zip.001",
+      "screenshot-to-source-windows-x64.zip.002",
+      "screenshot-to-source-windows-x64.zip.003",
+      "screenshot-to-source-windows-x64.zip.004",
+      "screenshot-to-source-windows-x64.zip.005",
+      "screenshot-to-source-windows-x64.zip.006"
+    ]
+  }
+]
