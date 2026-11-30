@@ -1,0 +1,21 @@
+/* Keep the source components and columns. Release the desktop shell width. */
+@media (min-width: 1101px) {
+  #app > .header,
+  .launch-content,
+  .launch-watermark,
+  .launch-bottom,
+  #app .launch-capabilities,
+  .gallery-main {
+    max-width: none;
+  }
+
+  #app .launch-home > .footer-line {
+    max-width: none;
+    margin-inline: 48px;
+  }
+
+  .visitor-sample {
+    max-width: none;
+    margin-inline: 48px;
+  }
+}
