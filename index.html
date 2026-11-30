@@ -5,7 +5,73 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#070a13">
   <title>李洁 · 霁野作品集</title>
-  <link rel="stylesheet" href="cover-techtext.css?v=13">
+  <style>
+    .cover[data-cover-pending] {
+      background: #070a13 url('data:image/webp;base64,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') center / cover no-repeat;
+    }
+    @media (orientation: portrait) {
+      .cover[data-cover-pending] { background-position: 68% center; }
+    }
+    .cover-loading {
+      position: absolute;
+      z-index: 20;
+      inset: 0 0 auto;
+      pointer-events: none;
+      text-align: center;
+    }
+    .cover-loading[hidden] { display: none; }
+    .cover-loading__track {
+      display: block;
+      height: 3px;
+      overflow: hidden;
+      background: #25536c;
+    }
+    .cover-loading__track::before {
+      content: "";
+      display: block;
+      width: 40%;
+      height: 100%;
+      background: linear-gradient(90deg, #37b6e9, #b6efff);
+      animation: cover-load-sweep 1.55s ease-in-out infinite alternate;
+    }
+    @keyframes cover-load-sweep {
+      from { transform: translateX(-25%); }
+      to { transform: translateX(175%); }
+    }
+    .cover-loading__message {
+      display: inline-flex;
+      align-items: center;
+      gap: .65em;
+      max-width: calc(100% - 2rem);
+      margin: max(3.25rem, env(safe-area-inset-top)) 0 0;
+      padding: .6em .95em;
+      border-radius: 999px;
+      background: #0a2135ef;
+      color: #dff5ff;
+      font: 600 .875rem/1.25 Arial, sans-serif;
+    }
+    .cover-loading__estimate {
+      color: #9fddfa;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .cover-loading__retry {
+      padding: .15em .4em;
+      border: 0;
+      border-radius: .35em;
+      background: #a2e4ff;
+      color: #0a2135;
+      font: inherit;
+      cursor: pointer;
+      pointer-events: auto;
+    }
+    .cover-loading[data-failed] .cover-loading__track { visibility: hidden; }
+    @media (prefers-reduced-motion: reduce) {
+      .cover-loading__track::before { animation: none; }
+    }
+  </style>
+  <noscript><style>.cover-loading { display: none; }</style></noscript>
+  <link rel="stylesheet" href="cover-techtext.css?v=14">
   <link rel="stylesheet" href="cover-falling-text.css?v=2">
   <link rel="stylesheet" href="cover-folder.css?v=12">
   <link rel="stylesheet" href="portfolio-scroll.css?v=32">
@@ -14,18 +80,27 @@
   <script src="portfolio-scroll.js?v=5" defer></script>
   <script src="project-slide-commit.js?v=3" defer></script>
   <script src="about-rotating-title.js?v=7" defer></script>
-  <script src="portfolio-load.js?v=1" defer></script>
+  <script src="portfolio-load.js?v=2" defer></script>
 </head>
 <body>
   <main class="portfolio-stack">
   <div class="portfolio-stack__cover">
-  <section class="cover" aria-label="封面">
-    <img class="cover-art" src="assets/cover-first-1600.webp" srcset="assets/cover-first-960.webp 960w, assets/cover-first-1600.webp 1600w, assets/cover-first-2240.webp 2240w, assets/cover-first-3000.webp 3000w" sizes="(max-aspect-ratio: 16/9) 177.7vh, 100vw" alt="" fetchpriority="high" width="3344" height="1882">
+  <section class="cover" aria-label="封面" data-cover-pending>
+    <img class="cover-art" src="assets/cover-priority-1600.webp" srcset="assets/cover-priority-960.webp 960w, assets/cover-priority-1600.webp 1600w, assets/cover-priority-2240.webp 2240w, assets/cover-priority-3000.webp 3000w" sizes="(max-aspect-ratio: 16/9) 177.7vh, 100vw" alt="" fetchpriority="high" width="3344" height="1882">
+    <div class="cover-loading">
+      <span class="cover-loading__track" aria-hidden="true"></span>
+      <div class="cover-loading__message">
+        <span class="cover-loading__status" role="status">封面加载中</span>
+        <span class="cover-loading__estimate" aria-hidden="true"></span>
+        <button class="cover-loading__retry" type="button" hidden>重试</button>
+      </div>
+    </div>
     <div class="cover-neon-glyphs" aria-hidden="true">
       <div class="cover-neon-glyphs__field"><canvas></canvas></div>
     </div>
     <canvas class="cover-halftone" aria-hidden="true" hidden></canvas>
-    <img class="cover-shading" src="assets/cover-shading-fast.webp" fetchpriority="low" decoding="async" alt="" width="3344" height="1882">
+    <img class="cover-shading" data-src="assets/cover-shading-fast.webp" fetchpriority="low" decoding="async" alt="" width="3344" height="1882">
+    <noscript><img class="cover-shading" src="assets/cover-shading-fast.webp" alt="" width="3344" height="1882"></noscript>
     <h1 class="cover-title">
       <span class="tech-text" role="img" aria-label="Hi! I&#x27;M@LIJIE">
         <span class="title-fallback" aria-hidden="true">Hi! I&#x27;M@LIJIE</span>

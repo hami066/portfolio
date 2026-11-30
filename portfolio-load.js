@@ -3,6 +3,50 @@
 
   const cover = document.querySelector('.cover');
   const art = cover.querySelector('.cover-art');
+
+  const loading = cover.querySelector('.cover-loading');
+  const status = loading.querySelector('.cover-loading__status');
+  const estimate = loading.querySelector('.cover-loading__estimate');
+  const retry = loading.querySelector('.cover-loading__retry');
+  const shading = cover.querySelector('.cover-shading[data-src]');
+  const estimateEnds = performance.now() + 5000;
+
+  function updateEstimate() {
+    const seconds = Math.ceil((estimateEnds - performance.now()) / 1000);
+    estimate.textContent = seconds > 0 ? '预计还有 ' + seconds + ' 秒' : '请稍候';
+  }
+
+  updateEstimate();
+  const countdown = setInterval(updateEstimate, 200);
+
+  function showCoverError() {
+    clearInterval(countdown);
+    loading.dataset.failed = '';
+    status.textContent = '封面暂未加载成功';
+    estimate.textContent = '';
+    retry.hidden = false;
+  }
+
+  function finishCoverLoading() {
+    if (!art.naturalWidth) {
+      showCoverError();
+      return;
+    }
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      clearInterval(countdown);
+      loading.hidden = true;
+      delete cover.dataset.coverPending;
+      if (shading) shading.src = shading.dataset.src;
+    }));
+  }
+
+  retry.addEventListener('click', () => location.reload());
+  if (art.complete) finishCoverLoading();
+  else {
+    art.addEventListener('load', finishCoverLoading, { once: true });
+    art.addEventListener('error', showCoverError, { once: true });
+  }
+
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const loaded = new Map();
   const root = new URL('.', document.currentScript.src);

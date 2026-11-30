@@ -77,7 +77,7 @@ body { margin: 0; }
   pointer-events: none;
 }
 
-.cover-neon-glyphs {
+.cover-neon-glyphs:has(.cover-neon-glyphs__field[data-ready]) {
   --cover-mask-position: center;
   mask-image: linear-gradient(#fff, #fff), url('assets/cover-portrait-mask.png');
   mask-mode: alpha, luminance;
@@ -90,7 +90,7 @@ body { margin: 0; }
 .cover-neon-glyphs canvas { display: block; }
 
 @media (orientation: portrait) {
-  .cover-neon-glyphs { --cover-mask-position: 68% center; }
+  .cover-neon-glyphs:has(.cover-neon-glyphs__field[data-ready]) { --cover-mask-position: 68% center; }
 }
 
 .cover-contact {
