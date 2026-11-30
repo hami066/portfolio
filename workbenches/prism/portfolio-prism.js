@@ -4,9 +4,9 @@
   <div class="launch-floor" aria-hidden="true"></div>
   <div class="launch-content">
    <div class="launch-stage" aria-label="来自项目数据集的商品场景">
-    <div class="launch-plate plate-back"><img src="assets/cookies-scene.webp" alt="休闲食品场景素材"><span>食品 / 场景探索</span></div>
-    <div class="launch-plate plate-mid"><img src="assets/skincare-scene.webp" alt="护肤商品场景素材"><span>护肤 / 视觉延展</span></div>
-    <div class="launch-plate plate-front"><div class="launch-photos">${r.map(([e,t],n)=>`<img class="launch-scene ${n?`hidden`:``}" data-slide="${n}" src="assets/${e}" alt="${t}" aria-hidden="${!!n}">`).join(``)}</div><div class="launch-plate-caption"><span id="slide-caption">${r[0][1]}</span><span aria-hidden="true">↗</span></div></div>
+    <div class="launch-plate plate-back"><img src="assets/cookies-scene-launch.webp" alt="休闲食品场景素材"><span>食品 / 场景探索</span></div>
+    <div class="launch-plate plate-mid"><img src="assets/skincare-scene-launch.webp" alt="护肤商品场景素材"><span>护肤 / 视觉延展</span></div>
+    <div class="launch-plate plate-front"><div class="launch-photos">${r.map(([e,t],n)=>`<img class="launch-scene ${n?`hidden`:``}" data-slide="${n}" loading="${n?`lazy`:`eager`}" fetchpriority="${n?`low`:`high`}" src="assets/${e.replace(`-scene.webp`,`-scene-launch.webp`)}" alt="${t}" aria-hidden="${!!n}">`).join(``)}</div><div class="launch-plate-caption"><span id="slide-caption">${r[0][1]}</span><span aria-hidden="true">↗</span></div></div>
    </div>
    <div class="launch-copy">
     <p class="launch-kicker">PRISM / 设计视觉工坊</p>

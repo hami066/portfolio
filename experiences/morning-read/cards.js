@@ -116,7 +116,7 @@ const MAO_CARDS = [
     "source": "https://www.xinhuanet.com/politics/2016-12/26/c_129420364.htm",
     "sourceTitle": "新华网《关心群众生活，注意工作方法》全文",
     "page": null,
-    "art": "山谷纸桥.png",
+    "art": "paper-valley-fast.webp",
     "artDescription": "碎纸拼贴的山谷，蓝色河流绕过芦苇和山丘，一位行人立于窄桥前。"
   }
 ];

@@ -14,9 +14,9 @@ const firstHeight = workbench?.splitY ?? imageHeight;
 const updatedProjectImages = { 1: '7-20261130', 4: '10-20261130', 5: '11-revised', 6: '12-spaced' };
 const projectImage = updatedProjectImages[id] ?? String(id + 6);
 const detailCover = [
-  { file: 'more-work-partial.png', width: 1575, height: 998, trim: 0 },
-  { file: 'more-work-lora.png', width: 1920, height: 717, trim: 662, tone: 'lora' },
-  { file: 'more-work-vibe.png', width: 1920, height: 806, trim: 0, tone: 'vibe' },
+  { file: 'more-work-partial-detail.webp', width: 1575, height: 998, trim: 0 },
+  { file: 'more-work-lora-detail.webp', width: 1920, height: 717, trim: 662, tone: 'lora' },
+  { file: 'more-work-vibe-detail.webp', width: 1920, height: 806, trim: 0, tone: 'vibe' },
 ][id - 4];
 const projectTiles = {"8-before":[[1400,"project-8-before-part-1.webp"],[1400,"project-8-before-part-2.webp"],[1400,"project-8-before-part-3.webp"],[1400,"project-8-before-part-4.webp"],[1400,"project-8-before-part-5.webp"],[1400,"project-8-before-part-6.webp"],[1400,"project-8-before-part-7.webp"],[1400,"project-8-before-part-8.webp"],[1400,"project-8-before-part-9.webp"],[28,"project-8-before-part-10.webp"]],"8-after":[[1400,"project-8-after-part-1.webp"],[1400,"project-8-after-part-2.webp"],[1400,"project-8-after-part-3.webp"],[775,"project-8-after-part-4.webp"]],"9-before":[[1400,"project-9-before-part-1.webp"],[1400,"project-9-before-part-2.webp"],[1400,"project-9-before-part-3.webp"],[1400,"project-9-before-part-4.webp"],[1400,"project-9-before-part-5.webp"],[1400,"project-9-before-part-6.webp"],[1400,"project-9-before-part-7.webp"],[1400,"project-9-before-part-8.webp"],[1400,"project-9-before-part-9.webp"],[1400,"project-9-before-part-10.webp"],[1400,"project-9-before-part-11.webp"],[455,"project-9-before-part-12.webp"]],"9-after":[[1400,"project-9-after-part-1.webp"],[1400,"project-9-after-part-2.webp"],[1400,"project-9-after-part-3.webp"],[1400,"project-9-after-part-4.webp"],[1400,"project-9-after-part-5.webp"],[1400,"project-9-after-part-6.webp"],[309,"project-9-after-part-7.webp"]],"11-revised":[[1400,"project-11-revised-part-1.webp"],[1286,"project-11-revised-part-2.webp"],[1429,"project-11-revised-part-3.webp"],[910,"project-11-part-4.webp"]],"13":[[1016,"project-13.webp"]],"7-20261130-before":[[1400,"project-7-20261130-before-part-1.webp"],[1400,"project-7-20261130-before-part-2.webp"],[1400,"project-7-20261130-before-part-3.webp"],[1400,"project-7-20261130-before-part-4.webp"],[1400,"project-7-20261130-before-part-5.webp"],[1400,"project-7-20261130-before-part-6.webp"],[1400,"project-7-20261130-before-part-7.webp"],[1400,"project-7-20261130-before-part-8.webp"],[1400,"project-7-20261130-before-part-9.webp"],[1400,"project-7-20261130-before-part-10.webp"],[1051,"project-7-20261130-before-part-11.webp"]],"7-20261130-after":[[1400,"project-7-20261130-after-part-1.webp"],[1400,"project-7-20261130-after-part-2.webp"],[102,"project-7-20261130-after-part-3.webp"]],"10-20261130":[[1400,"project-10-20261130-part-1.webp"],[1400,"project-10-20261130-part-2.webp"],[1400,"project-10-20261130-part-3.webp"],[1400,"project-10-20261130-part-4.webp"],[1400,"project-10-20261130-part-5.webp"],[116,"project-10-20261130-part-6.webp"]],"12-spaced":[[1400,"project-12-spaced-part-1.webp"],[1400,"project-12-spaced-part-2.webp"],[1400,"project-12-spaced-part-3.webp"],[1400,"project-12-spaced-part-4.webp"],[1400,"project-12-spaced-part-5.webp"],[1400,"project-12-spaced-part-6.webp"],[969,"project-12-spaced-part-7.webp"]]};
 const documentBody = document.querySelector('#document');
@@ -27,15 +27,143 @@ const firstSegment = document.createElement('div');
 firstSegment.className = 'project-segment';
 firstSegment.append(firstImage, firstOverlay);
 
+let primaryImage = firstImage;
+let primaryReady = false;
+const pendingImages = new Map();
+const upgradeFiles = new WeakMap();
+
+function schedulePreview(image, filename) {
+  if (!pendingImages.has(image)) return;
+  pendingImages.delete(image);
+  previewObserver.unobserve(image);
+  image.src = 'assets/' + filename;
+}
+
+function allowPreview() {
+  const bounds = primaryImage.getBoundingClientRect();
+  return primaryReady || bounds.bottom <= 0 || bounds.top >= innerHeight;
+}
+
+const previewObserver = new IntersectionObserver(entries => {
+  if (!allowPreview()) return;
+  for (const entry of entries) {
+    if (entry.isIntersecting) schedulePreview(entry.target, pendingImages.get(entry.target));
+  }
+}, { rootMargin: '360px 0px' });
+
+function primaryLoaded() {
+  if (primaryReady) return;
+  primaryReady = true;
+  for (const [image, filename] of pendingImages) {
+    const bounds = image.getBoundingClientRect();
+    if (bounds.bottom >= -360 && bounds.top <= innerHeight + 360) schedulePreview(image, filename);
+  }
+}
+
+const upgradeObserver = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    const image = entry.target;
+    if (!entry.isIntersecting || !image.complete || !image.naturalWidth) continue;
+    upgradeObserver.unobserve(image);
+    setTimeout(async () => {
+      if (!image.isConnected) return;
+      const bounds = image.getBoundingClientRect();
+      if (bounds.bottom <= 0 || bounds.top >= innerHeight) {
+        upgradeObserver.observe(image);
+        return;
+      }
+      const filenames = upgradeFiles.get(image);
+      const sharp = new Image();
+      sharp.fetchPriority = 'low';
+      sharp.decoding = 'async';
+      for (const filename of filenames) {
+        sharp.src = 'assets/' + filename;
+        try {
+          await sharp.decode();
+          if (!image.isConnected) return;
+          sharp.id = image.id;
+          sharp.className = image.className;
+          sharp.width = Number(image.getAttribute('width'));
+          sharp.height = Number(image.getAttribute('height'));
+          sharp.alt = image.alt;
+          sharp.style.aspectRatio = image.style.aspectRatio;
+          image.replaceWith(sharp);
+          return;
+        } catch {}
+      }
+    }, 1000);
+  }
+});
+
+const firstMobile = {
+  1: 'project-7-20261130-before-part-1-first-mobile.webp',
+  2: 'project-8-before-part-1-first-mobile.webp',
+  3: 'project-9-before-part-1-first-mobile.webp',
+};
+function appendProjectImages(segment, key, height, alt, immediateImage) {
+  const rows = projectTiles[key] ?? [[height, 'project-' + key + '.webp']];
+  rows.forEach(([rowHeight, filename], index) => {
+    const image = index === 0 && immediateImage ? immediateImage : document.createElement('img');
+    const critical = image === primaryImage;
+    image.width = imageWidth;
+    image.height = rowHeight;
+    image.style.aspectRatio = imageWidth + ' / ' + rowHeight;
+    image.alt = rows.length === 1 ? alt : alt + '（第 ' + (index + 1) + ' 段）';
+    image.decoding = 'async';
+    image.fetchPriority = critical ? 'high' : 'auto';
+    const preview = critical && innerWidth <= 680 && firstMobile[id] ? firstMobile[id] : filename;
+    const native = filename.replace('.webp', '-lossless.webp');
+    const high = filename.replace('.webp', '-hd.webp');
+    upgradeFiles.set(image, highResolutionWidth && innerWidth >= 1280 ? [high, native] : [native]);
+    image.addEventListener('load', () => {
+      if (critical) primaryLoaded();
+      upgradeObserver.observe(image);
+    }, { once: true });
+    let retried = false;
+    image.addEventListener('error', () => {
+      if (!retried) {
+        retried = true;
+        image.src = 'assets/' + (preview !== filename ? filename : native);
+        return;
+      }
+      if (critical) primaryLoaded();
+      if (rows.length === 1 || segment.dataset.imageFallback) return;
+      segment.dataset.imageFallback = 'true';
+      const fallback = document.createElement('img');
+      fallback.width = imageWidth;
+      fallback.height = height;
+      fallback.alt = alt;
+      fallback.decoding = 'async';
+      for (const tile of segment.querySelectorAll(':scope > img')) {
+        pendingImages.delete(tile);
+        previewObserver.unobserve(tile);
+        upgradeObserver.unobserve(tile);
+        tile.remove();
+      }
+      segment.append(fallback);
+      fallback.src = 'assets/project-' + key + '.webp';
+    });
+    segment.append(image);
+    if (critical) {
+      image.src = 'assets/' + preview;
+    } else {
+      pendingImages.set(image, preview);
+      previewObserver.observe(image);
+    }
+  });
+}
+
 if (detailCover) {
   const cover = document.createElement('div');
   cover.className = 'project-detail-cover';
   const image = document.createElement('img');
+  primaryImage = image;
   image.width = detailCover.width;
   image.height = detailCover.height;
   image.alt = titles[id - 1] + '封面';
   image.fetchPriority = 'high';
-  image.src = 'assets/' + detailCover.file;
+  image.addEventListener('load', primaryLoaded, { once: true });
+  image.addEventListener('error', primaryLoaded, { once: true });
   cover.append(image);
   if (detailCover.tone) {
     cover.dataset.posterTone = detailCover.tone;
@@ -43,9 +171,13 @@ if (detailCover) {
     light.className = 'project-card__portrait-light';
     light.alt = '';
     light.setAttribute('aria-hidden', 'true');
-    cover.append(light);
+    light.fetchPriority = 'low';
+    image.addEventListener('load', () => {
+      light.src = image.currentSrc;
+      cover.append(light);
+    }, { once: true });
   }
-  firstImage.fetchPriority = 'auto';
+  image.src = 'assets/' + detailCover.file;
   if (detailCover.trim) {
     firstSegment.classList.add('project-segment--trimmed');
     firstSegment.style.setProperty('--detail-header-crop', detailCover.trim / imageWidth * 100 + '%');
@@ -57,84 +189,6 @@ if (id === 6) {
   document.querySelector('#project-experiences').hidden = false;
 }
 documentBody.append(firstSegment);
-
-const waitingForLossless = new WeakMap();
-const losslessObserver = new IntersectionObserver((entries, observer) => {
-  for (const entry of entries) {
-    if (!entry.isIntersecting) continue;
-    const image = entry.target;
-    observer.unobserve(image);
-    const filename = waitingForLossless.get(image);
-    const original = new Image();
-    original.decoding = 'async';
-    original.fetchPriority = 'low';
-    original.src = `assets/${filename}`;
-    original.decode().then(() => {
-      if (image.isConnected) image.src = original.src;
-    }).catch(() => {});
-  }
-}, { rootMargin: '240px 0px' });
-
-function appendProjectImages(segment, key, height, alt, immediateImage) {
-  const rows = projectTiles[key] ?? [[height, `project-${key}.webp`]];
-  rows.forEach(([rowHeight, filename], index) => {
-    const isFirst = index === 0 && immediateImage;
-    const image = isFirst || document.createElement('img');
-    image.width = imageWidth;
-    image.height = rowHeight;
-    image.alt = rows.length === 1 ? alt : `${alt}（第 ${index + 1} 段）`;
-    image.loading = isFirst ? 'eager' : 'lazy';
-    image.decoding = 'async';
-    const picture = highResolutionWidth ? document.createElement('picture') : null;
-    const originalFilename = filename.replace('.webp', '-lossless.webp');
-    const highResolutionFilename = filename.replace('.webp', '-hd.webp');
-
-    if (rows.length > 1) {
-      image.addEventListener('error', () => {
-        if (segment.dataset.imageFallback) return;
-        if (image.hasAttribute('srcset')) {
-          const highResolutionFailed = image.currentSrc.endsWith('/' + highResolutionFilename);
-          picture.querySelector('source')?.remove();
-          image.removeAttribute('srcset');
-          image.removeAttribute('sizes');
-          image.src = 'assets/' + (highResolutionFailed ? originalFilename : filename);
-          return;
-        }
-        if (highResolutionWidth && image.src.endsWith('/' + originalFilename)) {
-          image.src = 'assets/' + filename;
-          return;
-        }
-
-        segment.dataset.imageFallback = 'true';
-        const fallback = document.createElement('img');
-        fallback.width = imageWidth;
-        fallback.height = height;
-        fallback.alt = alt;
-        fallback.decoding = 'async';
-        segment.querySelectorAll(':scope > img, :scope > picture').forEach(tile => tile.remove());
-        segment.append(fallback);
-        fallback.src = 'assets/project-' + key + '.webp';
-      });
-    }
-
-    if (picture) {
-      const desktop = document.createElement('source');
-      desktop.media = '(min-width: 1280px)';
-      desktop.srcset = 'assets/' + highResolutionFilename;
-      picture.append(desktop, image);
-      image.sizes = '(max-width: ' + highResolutionWidth + 'px) 100vw, ' + highResolutionWidth + 'px';
-      image.srcset = 'assets/' + originalFilename + ' ' + imageWidth + 'w, assets/' +
-        highResolutionFilename + ' ' + highResolutionWidth + 'w';
-      image.src = 'assets/' + originalFilename;
-      segment.append(picture);
-    } else {
-      image.src = 'assets/' + filename;
-      segment.append(image);
-      waitingForLossless.set(image, originalFilename);
-      losslessObserver.observe(image);
-    }
-  });
-}
 
 document.title = `${titles[id - 1]} · 霁野`;
 document.querySelector('#project-name').textContent = titles[id - 1];

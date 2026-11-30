@@ -568,7 +568,7 @@ svg { display: block; width: 19px; height: 19px; flex: none }
 
 /* Coarse mulberry stock with an irregular die-cut outline. */
 .ticket {
-  --fibre-stock: url('手工纸肌理.png');
+  --fibre-stock: url('paper-texture-fast.webp');
   --deckle: polygon(
     0 .8%,3% 0,6% .5%,9% .1%,13% .7%,17% .2%,21% .2%,24% .8%,28% .15%,32% .45%,
     37% .05%,41% .5%,46% .2%,51% .65%,55% 0,59% .5%,64% .1%,69% .6%,74% 0,
@@ -605,10 +605,10 @@ svg { display: block; width: 19px; height: 19px; flex: none }
 .ticket-seam i[data-broken] { background: #845734; opacity: .62; transform: translateY(2px) scale(.62); }
 .ticket.tearing .ticket-stub { transition: none; }
 .paper-note {
-  background: linear-gradient(#fff9e2a1,#fff9e2ba), url('手工纸肌理.png') center / 460px auto, #fdf7e6;
+  background: linear-gradient(#fff9e2a1,#fff9e2ba), url('paper-texture-fast.webp') center / 460px auto, #fdf7e6;
 }
 .book-face.cloth {
-  background: url('手工纸肌理.png') center / 410px auto, var(--bound);
+  background: url('paper-texture-fast.webp') center / 410px auto, var(--bound);
   background-blend-mode: multiply;
 }
 @media (prefers-reduced-motion: reduce) {
@@ -748,7 +748,7 @@ svg { display: block; width: 19px; height: 19px; flex: none }
 .swipe-face {
   position:relative;
   touch-action:pan-y pinch-zoom;
-  background:linear-gradient(#fcf8eeed,#f7eedce6), url('手工纸肌理.png') center / 360px auto;
+  background:linear-gradient(#fcf8eeed,#f7eedce6), url('paper-texture-fast.webp') center / 360px auto;
   border:1px solid #c9b89b;
   border-radius:inherit;
   transform:translateX(var(--swipe-offset));

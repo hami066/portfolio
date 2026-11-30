@@ -2,7 +2,7 @@
 'use strict';
 
 const paperFibres = new Image();
-paperFibres.src = '手工纸肌理.png';
+paperFibres.src = 'paper-texture-fast.webp';
 
 function paperTexture(note) {
   const texture = document.createElement('canvas');

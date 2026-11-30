@@ -14,6 +14,12 @@
 
   function openFolder(open) {
     if (!open) finishDrag();
+    if (open) {
+      for (const image of cards.querySelectorAll("img[data-src]")) {
+        image.src = image.dataset.src;
+        delete image.dataset.src;
+      }
+    }
     folder.toggleAttribute('data-open', open);
     trigger.setAttribute('aria-expanded', String(open));
     cards.inert = !open;

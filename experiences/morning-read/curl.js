@@ -3,7 +3,7 @@
 // The page stays in the DOM. Only the bent paper and its shadow are painted.
 const paperCurl = (() => {
   const texture = new Image();
-  texture.src = '手工纸肌理.png';
+  texture.src = 'paper-texture-fast.webp';
 
   const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
   const dot = (a, b) => a.x * b.x + a.y * b.y;
