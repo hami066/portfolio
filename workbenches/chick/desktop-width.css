@@ -1,0 +1,15 @@
+/* Keep the source grid, gutters and breakpoints while using the desktop width. */
+@media (min-width: 981px) {
+  .hero,
+  .product-switch,
+  .workspace,
+  .history-panel,
+  .capabilities {
+    max-width: none;
+  }
+
+  .visitor-sample {
+    max-width: none;
+    margin-inline: 4vw;
+  }
+}

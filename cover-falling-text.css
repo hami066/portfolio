@@ -1,0 +1,71 @@
+.falling-text {
+  --strip-height: clamp(52px, 6.8svh, 76px);
+  position: absolute;
+  z-index: 2;
+  inset: 0 0 auto;
+  height: max(calc(var(--strip-height) + 28px), min(15.5svh, 156px));
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+.falling-text__text {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px clamp(8px, 1vw, 20px);
+  min-height: var(--strip-height);
+  margin: 0;
+  padding: 9px clamp(22px, 3.2vw, 68px);
+  color: #fff;
+  font-family: Arial, "Microsoft YaHei", sans-serif;
+  font-size: clamp(13px, 1.12vw, 22px);
+  font-weight: 650;
+  line-height: 1.35;
+  text-shadow: 0 1px 5px #030611df, 0 2px 12px #03061180;
+}
+
+.falling-text__piece {
+  display: inline-block;
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+
+.falling-text__piece[data-highlight] { color: #a2d9ff; }
+
+.falling-text__trigger {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  height: var(--strip-height);
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+}
+
+.falling-text__trigger:focus-visible {
+  outline: 2px solid #a2d9ff;
+  outline-offset: -3px;
+}
+
+.falling-text[data-phase='falling'] .falling-text__piece {
+  pointer-events: auto;
+  touch-action: none;
+  cursor: grab;
+}
+
+.falling-text[data-dragging] .falling-text__piece { cursor: grabbing; }
+.falling-text[data-phase] .falling-text__trigger { pointer-events: none; }
+
+@media (max-width: 760px) {
+  .falling-text { --strip-height: 76px; }
+  .falling-text__text {
+    justify-content: center;
+    gap: 5px 13px;
+    padding-inline: 14px;
+    font-size: clamp(12px, 2.8vw, 15px);
+  }
+}
