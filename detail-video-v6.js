@@ -29,71 +29,98 @@ firstSegment.append(firstImage, firstOverlay);
 
 let primaryImage = firstImage;
 let primaryReady = false;
+const lookAhead = 1500;
 const pendingImages = new Map();
-const upgradeFiles = new WeakMap();
+const overviewImages = new Map();
+const pendingUpgrades = new Map();
+let upgradeTimer;
+let activeUpgrade;
 
-function schedulePreview(image, filename) {
-  if (!pendingImages.has(image)) return;
+function loadOverviewImages() {
+  for (const [image, filename] of Array.from(overviewImages).reverse()) {
+    const bounds = image.closest('.project-segment').getBoundingClientRect();
+    if (!primaryReady && bounds.top < innerHeight && bounds.bottom > 0) image.fetchPriority = 'high';
+    image.src = 'assets/' + filename;
+  }
+  overviewImages.clear();
+}
+
+function schedulePreview(image) {
+  const filename = pendingImages.get(image);
+  if (!filename) return;
   pendingImages.delete(image);
   previewObserver.unobserve(image);
   image.src = 'assets/' + filename;
 }
 
-function allowPreview() {
-  const bounds = primaryImage.getBoundingClientRect();
-  return primaryReady || bounds.bottom <= 0 || bounds.top >= innerHeight;
-}
-
 const previewObserver = new IntersectionObserver(entries => {
-  if (!allowPreview()) return;
+  const bounds = primaryImage.getBoundingClientRect();
+  if (!primaryReady && bounds.bottom > 0 && bounds.top < innerHeight) return;
+  loadOverviewImages();
   for (const entry of entries) {
-    if (entry.isIntersecting) schedulePreview(entry.target, pendingImages.get(entry.target));
+    if (entry.isIntersecting) schedulePreview(entry.target);
   }
-}, { rootMargin: '360px 0px' });
+}, { rootMargin: lookAhead + 'px 0px' });
 
 function primaryLoaded() {
   if (primaryReady) return;
   primaryReady = true;
-  for (const [image, filename] of pendingImages) {
+  for (const image of pendingImages.keys()) {
     const bounds = image.getBoundingClientRect();
-    if (bounds.bottom >= -360 && bounds.top <= innerHeight + 360) schedulePreview(image, filename);
+    if (bounds.bottom >= -lookAhead && bounds.top <= innerHeight + lookAhead) schedulePreview(image);
   }
+  loadOverviewImages();
 }
 
-const upgradeObserver = new IntersectionObserver(entries => {
-  for (const entry of entries) {
-    const image = entry.target;
-    if (!entry.isIntersecting || !image.complete || !image.naturalWidth) continue;
-    upgradeObserver.unobserve(image);
-    setTimeout(async () => {
-      if (!image.isConnected) return;
-      const bounds = image.getBoundingClientRect();
-      if (bounds.bottom <= 0 || bounds.top >= innerHeight) {
-        upgradeObserver.observe(image);
-        return;
-      }
-      const filenames = upgradeFiles.get(image);
-      const sharp = new Image();
-      sharp.fetchPriority = 'low';
-      sharp.decoding = 'async';
-      for (const filename of filenames) {
-        sharp.src = 'assets/' + filename;
-        try {
-          await sharp.decode();
-          if (!image.isConnected) return;
-          sharp.id = image.id;
-          sharp.className = image.className;
-          sharp.width = Number(image.getAttribute('width'));
-          sharp.height = Number(image.getAttribute('height'));
-          sharp.alt = image.alt;
-          sharp.style.aspectRatio = image.style.aspectRatio;
-          image.replaceWith(sharp);
-          return;
-        } catch {}
-      }
-    }, 1000);
+function visibleTile(image) {
+  const bounds = image.getBoundingClientRect();
+  return bounds.bottom > 70 && bounds.top < innerHeight;
+}
+
+function scheduleUpgrade() {
+  if (activeUpgrade && !visibleTile(activeUpgrade.image)) {
+    activeUpgrade.sharp.removeAttribute('src');
+    activeUpgrade = null;
   }
-});
+  clearTimeout(upgradeTimer);
+  upgradeTimer = setTimeout(upgradeVisibleTile, 650);
+}
+
+async function upgradeVisibleTile() {
+  if (activeUpgrade) return;
+  const image = Array.from(pendingUpgrades.keys()).find(visibleTile);
+  if (!image) return;
+  const sharp = new Image();
+  sharp.fetchPriority = 'low';
+  const job = { image, sharp };
+  activeUpgrade = job;
+  for (const filename of pendingUpgrades.get(image)) {
+    if (image.currentSrc.endsWith('/' + filename)) break;
+    sharp.src = 'assets/' + filename;
+    try {
+      await sharp.decode();
+    } catch {
+      if (activeUpgrade !== job) return;
+      continue;
+    }
+    if (activeUpgrade !== job) return;
+    sharp.id = image.id;
+    sharp.className = image.className;
+    sharp.width = Number(image.getAttribute('width'));
+    sharp.height = Number(image.getAttribute('height'));
+    sharp.alt = image.alt;
+    sharp.decoding = 'async';
+    sharp.style.aspectRatio = image.style.aspectRatio;
+    image.replaceWith(sharp);
+    break;
+  }
+  pendingUpgrades.delete(image);
+  activeUpgrade = null;
+  scheduleUpgrade();
+}
+
+window.addEventListener('scroll', scheduleUpgrade, { passive: true });
+window.addEventListener('resize', scheduleUpgrade);
 
 const firstMobile = {
   1: 'project-7-20261130-before-part-1-first-mobile.webp',
@@ -102,6 +129,19 @@ const firstMobile = {
 };
 function appendProjectImages(segment, key, height, alt, immediateImage) {
   const rows = projectTiles[key] ?? [[height, 'project-' + key + '.webp']];
+  if (rows.length > 1) {
+    const overview = document.createElement('div');
+    overview.className = 'project-segment__overview';
+    overview.setAttribute('aria-hidden', 'true');
+    const thumbnail = document.createElement('img');
+    thumbnail.alt = '';
+    thumbnail.decoding = 'async';
+    thumbnail.fetchPriority = 'auto';
+    overview.append(thumbnail);
+    segment.append(overview);
+    overviewImages.set(thumbnail, 'project-' + key + '-scroll-preview.webp');
+  }
+
   rows.forEach(([rowHeight, filename], index) => {
     const image = index === 0 && immediateImage ? immediateImage : document.createElement('img');
     const critical = image === primaryImage;
@@ -109,39 +149,24 @@ function appendProjectImages(segment, key, height, alt, immediateImage) {
     image.height = rowHeight;
     image.style.aspectRatio = imageWidth + ' / ' + rowHeight;
     image.alt = rows.length === 1 ? alt : alt + '（第 ' + (index + 1) + ' 段）';
+    image.dataset.tilePending = '';
     image.decoding = 'async';
     image.fetchPriority = critical ? 'high' : 'auto';
+
     const preview = critical && innerWidth <= 680 && firstMobile[id] ? firstMobile[id] : filename;
     const native = filename.replace('.webp', '-lossless.webp');
     const high = filename.replace('.webp', '-hd.webp');
-    upgradeFiles.set(image, highResolutionWidth && innerWidth >= 1280 ? [high, native] : [native]);
+    const fallback = preview === filename ? [native] : [filename, native];
     image.addEventListener('load', () => {
+      delete image.dataset.tilePending;
       if (critical) primaryLoaded();
-      upgradeObserver.observe(image);
+      pendingUpgrades.set(image, highResolutionWidth && innerWidth >= 1280 ? [high, native] : [native]);
+      scheduleUpgrade();
     }, { once: true });
-    let retried = false;
     image.addEventListener('error', () => {
-      if (!retried) {
-        retried = true;
-        image.src = 'assets/' + (preview !== filename ? filename : native);
-        return;
-      }
-      if (critical) primaryLoaded();
-      if (rows.length === 1 || segment.dataset.imageFallback) return;
-      segment.dataset.imageFallback = 'true';
-      const fallback = document.createElement('img');
-      fallback.width = imageWidth;
-      fallback.height = height;
-      fallback.alt = alt;
-      fallback.decoding = 'async';
-      for (const tile of segment.querySelectorAll(':scope > img')) {
-        pendingImages.delete(tile);
-        previewObserver.unobserve(tile);
-        upgradeObserver.unobserve(tile);
-        tile.remove();
-      }
-      segment.append(fallback);
-      fallback.src = 'assets/project-' + key + '.webp';
+      const retry = fallback.shift();
+      if (retry) image.src = 'assets/' + retry;
+      else if (critical) primaryLoaded();
     });
     segment.append(image);
     if (critical) {

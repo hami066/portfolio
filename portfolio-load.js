@@ -70,17 +70,69 @@
     else setTimeout(callback, 100);
   };
 
+  const nearSections = new Set();
+  const sectionRequests = new WeakMap();
+
+  function showSectionImages(section, priority) {
+    nearSections.delete(section);
+    const existing = sectionRequests.get(section);
+    if (existing) {
+      if (priority === 'high') existing.forEach(image => { image.fetchPriority = 'high'; });
+      return;
+    }
+    const requests = [];
+    sectionRequests.set(section, requests);
+    for (const image of section.querySelectorAll('img[data-src]')) {
+      const source = image.dataset.src;
+      const srcset = image.dataset.srcset;
+      delete image.dataset.src;
+      delete image.dataset.srcset;
+
+      const full = new Image();
+      full.fetchPriority = priority;
+      requests.push(full);
+      for (const name of ['class', 'width', 'height', 'alt', 'aria-hidden', 'decoding', 'sizes']) {
+        if (image.hasAttribute(name)) full.setAttribute(name, image.getAttribute(name));
+      }
+      full.addEventListener('load', () => image.replaceWith(full), { once: true });
+      if (srcset) {
+        full.addEventListener('error', () => {
+          full.removeAttribute('srcset');
+          full.src = source;
+        }, { once: true });
+        full.srcset = srcset;
+      }
+      full.src = source;
+    }
+  }
+
+  function loadNearbySections() {
+    if (cover.getBoundingClientRect().bottom > innerHeight * .75) return;
+    for (const section of nearSections) {
+      const bounds = section.getBoundingClientRect();
+      if (bounds.top < innerHeight || sectionRequests.has(section)) continue;
+      showSectionImages(section, 'low');
+      break;
+    }
+  }
+
+  const upcoming = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) nearSections.add(entry.target);
+      else nearSections.delete(entry.target);
+    }
+    loadNearbySections();
+  }, { rootMargin: '960px 0px' });
+
+  window.addEventListener('scroll', loadNearbySections, { passive: true });
+  art.addEventListener('error', loadNearbySections, { once: true });
   const sections = new IntersectionObserver(entries => {
     for (const entry of entries) {
       if (!entry.isIntersecting || entry.intersectionRatio === 0) continue;
       const section = entry.target;
       sections.unobserve(section);
-      for (const image of section.querySelectorAll('img[data-src]')) {
-        if (image.dataset.srcset) image.srcset = image.dataset.srcset;
-        image.src = image.dataset.src;
-        delete image.dataset.src;
-        delete image.dataset.srcset;
-      }
+      showSectionImages(section, 'high');
+      loadNearbySections();
       if (section.id === 'about') {
         idle(() => loadScript('about-gradient-ascii.js?v=2').catch(() => {}));
       } else {
@@ -92,7 +144,10 @@
       }
     }
   }, { rootMargin: '0px 0px -32px 0px' });
-  document.querySelectorAll('.portfolio-screen').forEach(section => sections.observe(section));
+  document.querySelectorAll('.portfolio-screen').forEach(section => {
+    upcoming.observe(section);
+    sections.observe(section);
+  });
 
   const visibleCover = new IntersectionObserver(([entry]) => {
     if (!entry.isIntersecting || entry.intersectionRatio < 0.08) return;

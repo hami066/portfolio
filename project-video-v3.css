@@ -299,3 +299,17 @@ body{font-weight:500}#scene{transform:translateX(-50%);will-change:auto;transiti
   .detail-tools .detail-action .detail-icon,
   #project-chapters summary .detail-icon { display: none; }
 }
+
+.project-segment { isolation: isolate; }
+.project-segment > img[data-tile-pending] { visibility: hidden; }
+.project-segment__overview {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: -1;
+  pointer-events: none;
+}
+.project-segment__overview img { display: block; width: 100%; height: auto; }
+.project-segment--trimmed .project-segment__overview img {
+  margin-block-start: calc(-1 * var(--detail-header-crop));
+}
