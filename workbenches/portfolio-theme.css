@@ -1,0 +1,14 @@
+body > .visitor-bar {
+  background: #0c2239;
+  color: #b2cce1;
+  border-bottom: 1px solid #385a75;
+}
+
+body > .visitor-bar a {
+  color: #8bdcff;
+}
+
+body > .visitor-bar a:focus-visible {
+  outline: 2px solid #8bdcff;
+  outline-offset: 3px;
+}
