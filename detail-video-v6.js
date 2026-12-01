@@ -18,7 +18,7 @@ const detailCover = [
   { file: 'more-work-lora-detail.webp', width: 1920, height: 717, trim: 662, tone: 'lora' },
   { file: 'more-work-vibe-detail.webp', width: 1920, height: 806, trim: 0, tone: 'vibe' },
 ][id - 4];
-const projectTiles = {"8-before":[[1400,"project-8-before-part-1.webp"],[1400,"project-8-before-part-2.webp"],[1400,"project-8-before-part-3.webp"],[1400,"project-8-before-part-4.webp"],[1400,"project-8-before-part-5.webp"],[1400,"project-8-before-part-6.webp"],[1400,"project-8-before-part-7.webp"],[1400,"project-8-before-part-8.webp"],[1400,"project-8-before-part-9.webp"],[28,"project-8-before-part-10.webp"]],"8-after":[[1400,"project-8-after-part-1.webp"],[1400,"project-8-after-part-2.webp"],[1400,"project-8-after-part-3.webp"],[775,"project-8-after-part-4.webp"]],"9-before":[[1400,"project-9-before-part-1.webp"],[1400,"project-9-before-part-2.webp"],[1400,"project-9-before-part-3.webp"],[1400,"project-9-before-part-4.webp"],[1400,"project-9-before-part-5.webp"],[1400,"project-9-before-part-6.webp"],[1400,"project-9-before-part-7.webp"],[1400,"project-9-before-part-8.webp"],[1400,"project-9-before-part-9.webp"],[1400,"project-9-before-part-10.webp"],[1400,"project-9-before-part-11.webp"],[455,"project-9-before-part-12.webp"]],"9-after":[[1400,"project-9-after-part-1.webp"],[1400,"project-9-after-part-2.webp"],[1400,"project-9-after-part-3.webp"],[1400,"project-9-after-part-4.webp"],[1400,"project-9-after-part-5.webp"],[1400,"project-9-after-part-6.webp"],[309,"project-9-after-part-7.webp"]],"11-revised":[[1400,"project-11-revised-part-1.webp"],[1286,"project-11-revised-part-2.webp"],[1429,"project-11-revised-part-3.webp"],[910,"project-11-part-4.webp"]],"13":[[1016,"project-13.webp"]],"7-20261130-before":[[1400,"project-7-20261130-before-part-1.webp"],[1400,"project-7-20261130-before-part-2.webp"],[1400,"project-7-20261130-before-part-3.webp"],[1400,"project-7-20261130-before-part-4.webp"],[1400,"project-7-20261130-before-part-5.webp"],[1400,"project-7-20261130-before-part-6.webp"],[1400,"project-7-20261130-before-part-7.webp"],[1400,"project-7-20261130-before-part-8.webp"],[1400,"project-7-20261130-before-part-9.webp"],[1400,"project-7-20261130-before-part-10.webp"],[1051,"project-7-20261130-before-part-11.webp"]],"7-20261130-after":[[1400,"project-7-20261130-after-part-1.webp"],[1400,"project-7-20261130-after-part-2.webp"],[102,"project-7-20261130-after-part-3.webp"]],"10-20261130":[[1400,"project-10-20261130-part-1.webp"],[1400,"project-10-20261130-part-2.webp"],[1400,"project-10-20261130-part-3.webp"],[1400,"project-10-20261130-part-4.webp"],[1400,"project-10-20261130-part-5.webp"],[116,"project-10-20261130-part-6.webp"]],"12-spaced":[[1400,"project-12-spaced-part-1.webp"],[1400,"project-12-spaced-part-2.webp"],[1400,"project-12-spaced-part-3.webp"],[1400,"project-12-spaced-part-4.webp"],[1400,"project-12-spaced-part-5.webp"],[1400,"project-12-spaced-part-6.webp"],[969,"project-12-spaced-part-7.webp"]]};
+const projectTiles = {"8-before":[[1400,"project-8-before-part-1.webp"],[1400,"project-8-before-part-2.webp"],[1400,"project-8-before-part-3.webp"],[1400,"project-8-before-part-4.webp"],[1400,"project-8-before-part-5.webp"],[1400,"project-8-before-part-6.webp"],[1400,"project-8-before-part-7.webp"],[1400,"project-8-before-part-8.webp"],[1400,"project-8-before-part-9.webp"],[28,"project-8-before-part-10.webp"]],"8-after":[[1400,"project-8-after-part-1.webp"],[1400,"project-8-after-part-2.webp"],[1400,"project-8-after-part-3.webp"],[775,"project-8-after-part-4.webp"]],"9-before":[[1400,"project-9-before-part-1.webp"],[1400,"project-9-before-part-2.webp"],[1400,"project-9-before-part-3.webp"],[1400,"project-9-before-part-4.webp"],[1400,"project-9-before-part-5.webp"],[1400,"project-9-before-part-6.webp"],[1400,"project-9-before-part-7.webp"],[1400,"project-9-before-part-8.webp"],[1400,"project-9-before-part-9.webp"],[1400,"project-9-before-part-10.webp"],[1400,"project-9-before-part-11.webp"],[455,"project-9-before-part-12.webp"]],"9-after":[[1400,"project-9-after-part-1.webp"],[1400,"project-9-after-part-2.webp"],[1400,"project-9-after-part-3.webp"],[1400,"project-9-after-part-4.webp"],[1400,"project-9-after-part-5.webp"],[1400,"project-9-after-part-6.webp"],[309,"project-9-after-part-7.webp"]],"11-revised":[[1400,"project-11-revised-part-1-20261201.webp"],[1286,"project-11-revised-part-2-20261201.webp"],[1429,"project-11-revised-part-3.webp"],[910,"project-11-part-4.webp"]],"13":[[1016,"project-13.webp"]],"7-20261130-before":[[1400,"project-7-20261130-before-part-1.webp"],[1400,"project-7-20261130-before-part-2.webp"],[1400,"project-7-20261130-before-part-3.webp"],[1400,"project-7-20261130-before-part-4.webp"],[1400,"project-7-20261130-before-part-5.webp"],[1400,"project-7-20261130-before-part-6.webp"],[1400,"project-7-20261130-before-part-7.webp"],[1400,"project-7-20261130-before-part-8.webp"],[1400,"project-7-20261130-before-part-9.webp"],[1400,"project-7-20261130-before-part-10-20261201.webp"],[1051,"project-7-20261130-before-part-11.webp"]],"7-20261130-after":[[1400,"project-7-20261130-after-part-1.webp"],[1400,"project-7-20261130-after-part-2.webp"],[102,"project-7-20261130-after-part-3.webp"]],"10-20261130":[[1400,"project-10-20261130-part-1.webp"],[1400,"project-10-20261130-part-2.webp"],[1400,"project-10-20261130-part-3.webp"],[1400,"project-10-20261130-part-4.webp"],[1400,"project-10-20261130-part-5.webp"],[116,"project-10-20261130-part-6.webp"]],"12-spaced":[[1400,"project-12-spaced-part-1.webp"],[1400,"project-12-spaced-part-2.webp"],[1400,"project-12-spaced-part-3.webp"],[1400,"project-12-spaced-part-4.webp"],[1400,"project-12-spaced-part-5.webp"],[1400,"project-12-spaced-part-6.webp"],[969,"project-12-spaced-part-7.webp"]]};
 const documentBody = document.querySelector('#document');
 if (documentWidth) documentBody.style.maxWidth = documentWidth + 'px';
 const firstImage = document.querySelector('#long-image');
@@ -32,6 +32,7 @@ let primaryReady = false;
 const lookAhead = 1500;
 const pendingImages = new Map();
 const overviewImages = new Map();
+const updatedOverviewFiles = {"7-20261130-before": "project-7-20261130-before-scroll-preview-20261201.webp", "11-revised": "project-11-revised-scroll-preview-20261201.webp"};
 const pendingUpgrades = new Map();
 let upgradeTimer;
 let activeUpgrade;
@@ -139,7 +140,7 @@ function appendProjectImages(segment, key, height, alt, immediateImage) {
     thumbnail.fetchPriority = 'auto';
     overview.append(thumbnail);
     segment.append(overview);
-    overviewImages.set(thumbnail, 'project-' + key + '-scroll-preview.webp');
+    overviewImages.set(thumbnail, updatedOverviewFiles[key] ?? 'project-' + key + '-scroll-preview.webp');
   }
 
   rows.forEach(([rowHeight, filename], index) => {
@@ -245,8 +246,8 @@ const clips=id===1?[
 {n:5,title:'动作迁移 02',box:[530, 11427, 456, 257]},
 {n:7,title:'TTS + 香薰口播',box:[56, 12959, 212, 263]},
 {n:6,title:'TTS + 精油口播',box:[760, 12959, 224, 263]},
-{title:'《她从镜中来》AI 短剧',box:[66, 13409, 748, 421],
- videoFile:'video-short-drama.mp4',posterFile:'poster-short-drama.jpg',label:'播放短剧'}
+{title:'《她从镜中走来》AI 短剧',box:[66, 13409, 748, 421],
+ videoFile:'video-short-drama.mp4',posterFile:'poster-short-drama-20261201.webp',label:'播放短剧'}
 ]:id===2?[{n:8,title:'TVC 汽车广告',box:[119, 16002, 848, 491]}]:[];
 const dialog = document.querySelector('#player');
 const video = dialog.querySelector('video');
@@ -344,7 +345,7 @@ const chaptersByProject = {
     ['3.3', 'Qwen 2.1 动作裂变工作流', 8590],
     ['3.4', 'Wan Animate 动作迁移工作流', 9960],
     ['3.5', 'TTS2 数字人语音克隆与口播工作流', 11700],
-    ['04', '《她从镜中来》AI 短剧', 13255],
+    ['04', '《她从镜中走来》AI 短剧', 13255],
     ['05', '果然 · 数字人生产工作台', 14439],
     ['5.1', '工作台生产页全景', 15064],
     ['5.2', '从技术流程到使用体验', 15904],
